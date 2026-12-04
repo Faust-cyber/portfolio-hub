@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ServiceFlow — Local Service &amp; Online Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../assets/demo-i18n.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ServiceFlow Studio",
+    "description": "Local service studio with fixed pricing and instant online booking.",
+    "openingHours": "Mo-Su 09:00-20:00",
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ДЕМО-ПЛАШКА ДЛЯ ПОРТФОЛІО -->
+  <div class="demo-bar">
+    <span data-di18n="sf_bar">Demo #3: <strong>Local Service &amp; Booking</strong></span>
+    <div class="demo-bar-links">
+      <div class="demo-lang-switch" role="group" aria-label="Language">
+        <button type="button" class="demo-lang-btn" data-lang="uk">UA</button>
+        <button type="button" class="demo-lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="demo-lang-btn" data-lang="pl">PL</button>
+      </div>
+      <a href="../../index.html#contact" class="bar-btn" data-di18n="demo_order">Order this site</a>
+      <a href="../../index.html#demos" class="bar-back" data-di18n="demo_back">← Back to portfolio</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">SERVICE<span>FLOW</span></a>
+      <nav class="nav">
+        <a href="#services" data-di18n="sf_nav_1">Services &amp; Prices</a>
+        <a href="#team" data-di18n="sf_nav_2">Team</a>
+        <a href="#faq" data-di18n="sf_nav_3">FAQ</a>
+        <a href="#book" data-di18n="sf_nav_4">Booking</a>
+      </nav>
+      <a href="#book" class="btn btn-primary btn-sm" data-di18n="sf_nav_cta">Book online</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-card">
+        <div class="hero-split">
+          <div>
+            <span class="pill" data-di18n="sf_pill">Open daily 09:00–20:00 • Book in 30 seconds</span>
+            <h1 data-di18n="sf_h1">Clear local service near you — honest pricing and fast booking</h1>
+            <p class="hero-sub" data-di18n="sf_sub">
+              Built for care studios, massage or beauty rooms, barbershops, or workshops. Clients see prices upfront, pick a specialist, and request a slot.
+            </p>
+            <div class="hero-actions">
+              <a href="#book" class="btn btn-primary" data-di18n="sf_cta1">Pick time &amp; book</a>
+              <a href="#services" class="btn btn-secondary" data-di18n="sf_cta2">View price list</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80"
+              alt="Modern service studio interior"
+              width="800"
+              height="600"
+            >
+          </div>
+        </div>
+
+        <div class="meta-strip">
+          <div>
+            <strong data-di18n="sf_m1_v">4.9 / 5</strong>
+            <span data-di18n="sf_m1_l">average client rating</span>
+          </div>
+          <div>
+            <strong data-di18n="sf_m2_v">from 45 min</strong>
+            <span data-di18n="sf_m2_l">on-schedule appointments</span>
+          </div>
+          <div>
+            <strong data-di18n="sf_m3_v">$0</strong>
+            <span data-di18n="sf_m3_l">hidden fees on site</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES & PRICING -->
+    <section id="services" class="section container">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow" data-di18n="sf_srv_eye">Price list</span>
+          <h2 data-di18n="sf_srv_h2">Services &amp; fixed pricing</h2>
+        </div>
+        <p class="section-sub" data-di18n="sf_srv_sub">Click “Select” to prefill your chosen service in the booking form.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-head">
+            <h3 data-di18n="sf_s1_t">Express Session</h3>
+            <span class="duration" data-di18n="sf_s1_d">45 min</span>
+          </div>
+          <p data-di18n="sf_s1_p">Quick reset or essential care before a meeting, event, or trip.</p>
+          <div class="service-bottom">
+            <strong class="price" data-di18n="sf_s1_pr">$22</strong>
+            <button type="button" class="btn btn-secondary btn-sm select-service" data-service="Express Session" data-di18n="sf_sel_btn">Select</button>
+          </div>
+        </article>
+
+        <article class="service-card popular">
+          <span class="popular-badge" data-di18n="sf_s2_badge">Most booked</span>
+          <div class="service-head">
+            <h3 data-di18n="sf_s2_t">Full Care Session</h3>
+            <span class="duration" data-di18n="sf_s2_d">90 min</span>
+          </div>
+          <p data-di18n="sf_s2_p">Complete treatment with consultation, core session, and aftercare guidance.</p>
+          <div class="service-bottom">
+            <strong class="price" data-di18n="sf_s2_pr">$38</strong>
+            <button type="button" class="btn btn-primary btn-sm select-service" data-service="Full Care Session" data-di18n="sf_sel_btn">Select</button>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-head">
+            <h3 data-di18n="sf_s3_t">4-Visit Bundle</h3>
+            <span class="duration" data-di18n="sf_s3_d">4 × 60 min</span>
+          </div>
+          <p data-di18n="sf_s3_p">Best value for a regular schedule with locked-in pricing and priority slots.</p>
+          <div class="service-bottom">
+            <strong class="price" data-di18n="sf_s3_pr">$120</strong>
+            <button type="button" class="btn btn-secondary btn-sm select-service" data-service="4-Visit Bundle" data-di18n="sf_sel_btn">Select</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SPECIALISTS -->
+    <section id="team" class="section container">
+      <span class="eyebrow" data-di18n="sf_tm_eye">Team</span>
+      <h2 data-di18n="sf_tm_h2">Meet your specialists</h2>
+      <div class="team-grid">
+        <article class="team-card">
+          <img
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+            alt="Iryna Melnyk"
+            width="400"
+            height="400"
+            loading="lazy"
+          >
+          <div>
+            <h3 data-di18n="sf_t1_n">Iryna Melnyk</h3>
+            <span data-di18n="sf_t1_r">Senior specialist • 7 yrs experience</span>
+            <p data-di18n="sf_t1_p">Focuses on full care programs and tailored session plans.</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <img
+            src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80"
+            alt="Sofiia Levchenko"
+            width="400"
+            height="400"
+            loading="lazy"
+          >
+          <div>
+            <h3 data-di18n="sf_t2_n">Sofiia Levchenko</h3>
+            <span data-di18n="sf_t2_r">Lead practitioner • 5 yrs experience</span>
+            <p data-di18n="sf_t2_p">Specializes in express sessions and recurring care routines.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section container">
+      <span class="eyebrow" data-di18n="sf_faq_eye">Before your visit</span>
+      <h2 data-di18n="sf_faq_h2">Common client questions</h2>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-di18n="sf_q1_q">How fast is an online booking confirmed?</summary>
+          <p data-di18n="sf_q1_a">Usually within 10–15 minutes during working hours via Telegram or SMS.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-di18n="sf_q2_q">What if my plans change and I need to reschedule?</summary>
+          <p data-di18n="sf_q2_a">Let us know at least 4 hours ahead and we will gladly move your slot to another convenient time.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-di18n="sf_q3_q">What payment methods do you accept?</summary>
+          <p data-di18n="sf_q3_a">Cash, card/terminal on site, or an online payment / deposit link if needed.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section id="book" class="section container">
+      <div class="booking-box">
+        <div class="booking-info">
+          <span class="eyebrow" data-di18n="sf_bk_eye">Online booking</span>
+          <h2 data-di18n="sf_bk_h2">Reserve your time slot</h2>
+          <p data-di18n="sf_bk_p">Choose a service and time slot, leave your contact, and we will confirm your visit.</p>
+
+          <div class="slots-wrap">
+            <span class="slots-title" data-di18n="sf_slot_lbl">Choose preferred time:</span>
+            <div class="slots-grid" id="timeSlots">
+              <button type="button" class="slot-btn" data-time="10:00">10:00</button>
+              <button type="button" class="slot-btn active" data-time="13:30">13:30</button>
+              <button type="button" class="slot-btn" data-time="16:00">16:00</button>
+              <button type="button" class="slot-btn" data-time="18:30">18:30</button>
+            </div>
+          </div>
+
+          <div class="location-note" data-di18n="sf_loc">
+            <strong>Location:</strong> 24 Centralna St. (near the main transit stop)
+          </div>
+        </div>
+
+        <form class="booking-form" id="serviceBookingForm">
+          <div class="field">
+            <label for="bName" data-di18n="ab_lbl_name">Your name</label>
+            <input type="text" id="bName" placeholder="Olena" required>
+          </div>
+          <div class="field">
+            <label for="bPhone" data-di18n="ab_lbl_phone">Phone or Telegram</label>
+            <input type="text" id="bPhone" placeholder="+380 / +48..." required>
+          </div>
+          <div class="field">
+            <label for="bService" data-di18n="sf_lbl_srv">Selected service &amp; time</label>
+            <input type="text" id="bService" value="Full Care Session • 13:30">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" data-di18n="sf_btn_book">Confirm booking request</button>
+          <p class="b-status" id="bStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <a href="#book" class="floating-book" data-di18n="sf_float">📅 Book online</a>
+
+  <footer class="footer container">
+    <span data-di18n="sf_foot">© 2026 SERVICEFLOW — Demo website for local service &amp; booking.</span>
+    <a href="../../index.html">RUSLAN.DEV</a>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const serviceInput = document.getElementById('bService');
+      const bookSection = document.getElementById('book');
+      let selectedService = 'Full Care Session';
+      let selectedTime = '13:30';
+
+      function syncField() {
+        serviceInput.value = `${selectedService} • ${selectedTime}`;
+      }
+
+      document.querySelectorAll('.select-service').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedService = btn.dataset.service;
+          syncField();
+          bookSection.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('.slot-btn').forEach(slot => {
+        slot.addEventListener('click', () => {
+          document.querySelectorAll('.slot-btn').forEach(s => s.classList.remove('active'));
+          slot.classList.add('active');
+          selectedTime = slot.dataset.time;
+          syncField();
+        });
+      });
+
+      const form = document.getElementById('serviceBookingForm');
+      const status = document.getElementById('bStatus');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        status.textContent = '✓ Sent! (Demo mode)';
+        form.reset();
+        syncField();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CreatorCard — Personal Bento Link-in-Bio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../assets/demo-i18n.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mark Kovalenko",
+    "jobTitle": "Videographer & Motion Designer"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ДЕМО-ПЛАШКА ДЛЯ ПОРТФОЛІО -->
+  <div class="demo-bar">
+    <span data-di18n="cc_bar">Demo #2: <strong>Micro Card / Link-in-Bio</strong></span>
+    <div class="demo-bar-links">
+      <div class="demo-lang-switch" role="group" aria-label="Language">
+        <button type="button" class="demo-lang-btn" data-lang="uk">UA</button>
+        <button type="button" class="demo-lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="demo-lang-btn" data-lang="pl">PL</button>
+      </div>
+      <a href="../../index.html#contact" class="bar-btn" data-di18n="demo_order">Order this site</a>
+      <a href="../../index.html#demos" class="bar-back" data-di18n="demo_back">← Back to portfolio</a>
+    </div>
+  </div>
+
+  <main class="bento-shell">
+    <div class="bento-grid">
+
+      <!-- БЛОК 1: ПРОФІЛЬ ЕКСПЕРТА -->
+      <section class="card profile-card" aria-label="Profile">
+        <div class="profile-top">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+            alt="Mark Kovalenko"
+            width="64"
+            height="64"
+            class="avatar-img"
+          >
+          <span class="status-pill"><span class="dot"></span> <span data-di18n="cc_status">Available for bookings this week</span></span>
+        </div>
+        <h1 data-di18n="cc_name">Mark Kovalenko</h1>
+        <p class="role" data-di18n="cc_role">Videographer &amp; Motion Designer • Reels, TikTok, Commercials</p>
+        <p class="bio" data-di18n="cc_bio">
+          Helping brands and local businesses hold attention in the first 3 seconds. Filming in Kyiv &amp; Lviv, editing and motion worldwide.
+        </p>
+        <div class="profile-actions">
+          <a href="#booking" class="btn btn-primary" data-di18n="cc_cta">Book a shoot</a>
+          <button type="button" class="btn btn-ghost" id="copyHandleBtn" data-handle="@mark_motion_ua" data-di18n="cc_copy_h">
+            Copy @handle
+          </button>
+          <button type="button" class="btn btn-ghost" id="shareCardBtn" data-di18n="cc_share">
+            Share card
+          </button>
+        </div>
+      </section>
+
+      <!-- БЛОК 2: ВІЗУАЛЬНІ КЕЙСИ -->
+      <article class="card reel-card">
+        <span class="mini-label" data-di18n="cc_cases_lbl">Selected work 2026</span>
+        <h2 data-di18n="cc_cases_h2">Short videos that drive reach &amp; leads</h2>
+        <div class="mini-cases">
+          <div class="mini-case-item">
+            <img
+              src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=500&q=80"
+              alt="Coffee brand shoot"
+              width="500"
+              height="300"
+              loading="lazy"
+            >
+            <div class="case-caption">
+              <strong data-di18n="cc_case1_t">Coffee brand • 420K views</strong>
+              <span data-di18n="cc_case1_s">Series of 6 high-retention Reels</span>
+            </div>
+          </div>
+          <div class="mini-case-item">
+            <img
+              src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=500&q=80"
+              alt="Tech startup motion"
+              width="500"
+              height="300"
+              loading="lazy"
+            >
+            <div class="case-caption">
+              <strong data-di18n="cc_case2_t">Tech startup • +38% ad CTR</strong>
+              <span data-di18n="cc_case2_s">Motion graphics &amp; sound design</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- БЛОК 3: ШВИДКІ ПОСИЛАННЯ -->
+      <section class="card links-card" aria-label="Links">
+        <span class="mini-label" data-di18n="cc_links_lbl">Channels &amp; socials</span>
+        <div class="link-stack">
+          <a href="https://t.me/" target="_blank" rel="noopener" class="link-row">
+            <span data-di18n="cc_l1">Telegram channel with behind-the-scenes</span>
+            <span class="arrow">↗</span>
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="link-row">
+            <span data-di18n="cc_l2">Instagram Reels &amp; portfolio</span>
+            <span class="arrow">↗</span>
+          </a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="link-row">
+            <span data-di18n="cc_l3">YouTube — full case studies &amp; breakdowns</span>
+            <span class="arrow">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="link-row">
+            <span data-di18n="cc_l4">LinkedIn — B2B &amp; commercial work</span>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- БЛОК 4: МІНІ-ПРАЙС (КЛІКАБЕЛЬНИЙ) -->
+      <section class="card prices-card" aria-label="Packages">
+        <span class="mini-label" data-di18n="cc_pr_lbl">Tap a package to select</span>
+        <button type="button" class="price-item pick-pack" data-pack="Starter Reels ($220)">
+          <div>
+            <strong data-di18n="cc_pk1_t">Starter Reels Pack</strong>
+            <small data-di18n="cc_pk1_s">5 vertical edits with captions &amp; sound</small>
+          </div>
+          <span class="price-val">$220</span>
+        </button>
+        <button type="button" class="price-item pick-pack" data-pack="Shoot + Edit Turnkey ($480)">
+          <div>
+            <strong data-di18n="cc_pk2_t">Shoot + Edit Turnkey</strong>
+            <small data-di18n="cc_pk2_s">1 shoot day + 8 ready social videos</small>
+          </div>
+          <span class="price-val">$480</span>
+        </button>
+        <button type="button" class="price-item pick-pack" data-pack="Strategy Call ($45)">
+          <div>
+            <strong data-di18n="cc_pk3_t">Content Strategy Call</strong>
+            <small data-di18n="cc_pk3_s">45 min: channel audit, hooks &amp; scripts</small>
+          </div>
+          <span class="price-val">$45</span>
+        </button>
+      </section>
+
+      <!-- БЛОК 5: МЕТРИКИ -->
+      <section class="card stats-card" aria-label="Metrics">
+        <div class="stat-box">
+          <strong>1.8M+</strong>
+          <span data-di18n="cc_st1_s">organic views across client accounts</span>
+        </div>
+        <div class="stat-box">
+          <strong>65+</strong>
+          <span data-di18n="cc_st2_s">projects delivered this year</span>
+        </div>
+      </section>
+
+      <!-- БЛОК 6: ШВИДКА ЗАЯВКА -->
+      <section id="booking" class="card booking-card" aria-label="Quick inquiry">
+        <span class="mini-label" data-di18n="cc_bk_lbl">Fast inquiry with zero fluff</span>
+        <h2 data-di18n="cc_bk_h2">Book a date or strategy call</h2>
+        <form id="quickBookingForm" class="quick-form">
+          <input type="text" id="qName" data-di18n-ph="cc_ph_name" placeholder="Your name" required>
+          <input type="text" id="qContact" data-di18n-ph="cc_ph_contact" placeholder="Telegram or phone" required>
+          <select id="qPack" aria-label="Package">
+            <option value="Starter Reels ($220)">Starter Reels ($220)</option>
+            <option value="Shoot + Edit Turnkey ($480)">Shoot + Edit Turnkey ($480)</option>
+            <option value="Strategy Call ($45)">Strategy Call ($45)</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-full" data-di18n="cc_btn_send">Send inquiry</button>
+          <p class="q-status" id="qStatus" role="status"></p>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="bento-footer">
+    <span data-di18n="cc_foot">© 2026 CreatorCard Demo</span>
+    <a href="../../index.html">RUSLAN.DEV</a>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const copyHandleBtn = document.getElementById('copyHandleBtn');
+      copyHandleBtn.addEventListener('click', async () => {
+        const handle = copyHandleBtn.dataset.handle;
+        try {
+          await navigator.clipboard.writeText(handle);
+          copyHandleBtn.textContent = '✓ ' + handle;
+        } catch {
+          copyHandleBtn.textContent = handle;
+        }
+      });
+
+      const shareCardBtn = document.getElementById('shareCardBtn');
+      shareCardBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          shareCardBtn.textContent = '✓ URL copied';
+        } catch {
+          shareCardBtn.textContent = window.location.href;
+        }
+      });
+
+      const qPackSelect = document.getElementById('qPack');
+      const bookingSection = document.getElementById('booking');
+      document.querySelectorAll('.pick-pack').forEach(btn => {
+        btn.addEventListener('click', () => {
+          qPackSelect.value = btn.dataset.pack;
+          bookingSection.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      const quickForm = document.getElementById('quickBookingForm');
+      const qStatus = document.getElementById('qStatus');
+      quickForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        qStatus.textContent = '✓ Sent! (Demo mode)';
+        quickForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>

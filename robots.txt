@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /demos/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /demos/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /demos/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /demos/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /demos/

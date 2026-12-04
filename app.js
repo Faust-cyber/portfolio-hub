@@ -1,0 +1,307 @@
+const TRANSLATIONS = {
+  en: {
+    nav_demos: "Demos",
+    nav_formats: "Formats & Pricing",
+    nav_faq: "FAQ",
+    nav_cta: "Order site",
+    hero_badge: "Open for projects • Launch from 2 days",
+    hero_title: 'Business card websites that <span class="gradient-text">bring clients</span>, not just sit online',
+    hero_sub: "I build fast, high-clarity websites for local businesses, construction, and creators. No bloated builders, instant loading, SEO & AI-search readiness, and working lead forms.",
+    hero_btn_demos: "View live demos",
+    hero_btn_talk: "Discuss a project",
+    stat1_title: "Instant loading",
+    stat1_desc: "Clean lightweight code without heavy scripts for strong Core Web Vitals and mobile conversion.",
+    stat2_title: "Hosting & SSL",
+    stat2_desc: "Deployed on Cloudflare Pages global CDN — you only pay for your domain name once a year.",
+    stat3_title: "Search & AI visibility",
+    stat3_desc: "Structured Schema.org markup and clear answer blocks built for search engines and AI assistants.",
+    demos_title: "Ready-made templates & demos",
+    demos_desc: "Buy clean template files or order full customization for your business.",
+    filter_all: "All",
+    filter_build: "Construction",
+    filter_bio: "Link-in-Bio",
+    filter_services: "Services & Booking",
+    demo_live: "Live demo",
+    btn_view_demo: "View demo",
+    d1_tag: "Construction & Real Estate",
+    d1_title: "ArchBuild — House & Cottage Construction",
+    d1_desc: "House models with area and pricing, build stages, interactive cost calculator, and estimate request form.",
+    d1_price: "from $160 / 6 500 грн",
+    d2_tag: "Creator / Micro Card",
+    d2_title: "CreatorCard — Personal Bento Link-in-Bio",
+    d2_desc: "Clean alternative to closed bio tools: link grid, selectable service packages, one-click handle copy, and quick inquiry.",
+    d2_price: "from $75 / 3 000 грн",
+    d3_tag: "Local Service & Booking",
+    d3_title: "ServiceFlow — Local Service with Booking",
+    d3_desc: "Transparent price list, team profiles, FAQ accordion, time-slot selector, and booking request form.",
+    d3_price: "from $125 / 5 000 грн",
+    formats_title: "How we can work together",
+    formats_desc: "Choose a ready template pack or turnkey customization with launch.",
+    p1_title: "Ready Template",
+    p1_price: "from $30 <span>/ 1 200 грн</span>",
+    p1_f1: "Clean source files (HTML, CSS, JS)",
+    p1_f2: "Responsive layout for mobile, tablet & desktop",
+    p1_f3: "Base SEO structure & Schema.org JSON-LD",
+    p1_f4: "Step-by-step setup guide",
+    p1_cta: "Choose template",
+    p2_badge: "Most popular",
+    p2_title: "Turnkey Website",
+    p2_price: "from $130 <span>/ 5 000 грн</span>",
+    p2_f1: "Brand colors, typography & layout adaptation",
+    p2_f2: "Populated with your copy, photos & pricing",
+    p2_f3: "Lead forms connected to Email or Telegram",
+    p2_f4: "Domain, SSL & Cloudflare Pages deployment",
+    p2_f5: "Search & AI-answer structure ready",
+    p2_cta: "Order turnkey",
+    faq_title: "Frequently asked questions",
+    faq1_q: "How fast can a turnkey business card website be launched?",
+    faq1_a: "Using proven architecture and modular templates, launch typically takes 2 to 4 business days after receiving your copy, photos, and contacts.",
+    faq2_q: "Do I have to pay monthly fees for hosting or a builder?",
+    faq2_a: "No. Sites are built with clean static code and deployed on Cloudflare Pages with free SSL and global CDN. You only renew your custom domain once a year.",
+    faq3_q: "How will client inquiries reach me?",
+    faq3_a: "We connect a fast contact form with instant delivery to your email or Telegram, plus direct messenger buttons or booking links.",
+    faq4_q: "Why is this better than a standard drag-and-drop builder?",
+    faq4_a: "It loads noticeably faster, avoids bloated code, ranks cleaner in search and AI answers, and keeps you free from recurring builder lock-in.",
+    contact_title: "Ready to launch your site?",
+    contact_desc: "Share a few lines about your business or which template caught your eye — I will recommend the best option and exact estimate.",
+    btn_tg: "Message on Telegram",
+    btn_copy_email: "Copy Email",
+    lbl_name: "Your name",
+    lbl_contact: "Telegram or phone",
+    lbl_msg: "Task or niche",
+    btn_submit: "Send inquiry",
+    footer_copy: "© 2026 RUSLAN.DEV — Business card websites & ready templates."
+  },
+  uk: {
+    nav_demos: "Демо-візитки",
+    nav_formats: "Формати та ціни",
+    nav_faq: "FAQ",
+    nav_cta: "Замовити сайт",
+    hero_badge: "Відкритий до проєктів • Запуск від 2 днів",
+    hero_title: 'Сайти-візитки, які <span class="gradient-text">приводять клієнтів</span>, а не просто висять у мережі',
+    hero_sub: "Створюю швидкі сайти для локального бізнесу, будівництва та експертів. Без важких конструкторів, миттєве завантаження, структура під Google та ШІ-пошук і робочі форми заявок.",
+    hero_btn_demos: "Дивитись живі демо",
+    hero_btn_talk: "Обговорити проєкт",
+    stat1_title: "Миттєве завантаження",
+    stat1_desc: "Чистий легкий код без зайвих скриптів для сильних Core Web Vitals та конверсії зі смартфона.",
+    stat2_title: "Хостинг і SSL",
+    stat2_desc: "Деплой на глобальний CDN Cloudflare Pages — ви оплачуєте лише власний домен раз на рік.",
+    stat3_title: "Видимість у пошуку та ШІ",
+    stat3_desc: "Розмітка Schema.org і чітка структура відповідей для пошуковиків та нейромереж.",
+    demos_title: "Готові шаблони та демо",
+    demos_desc: "Купуйте чисті вихідні файли або замовте адаптацію під ваш бізнес.",
+    filter_all: "Усі",
+    filter_build: "Будівництво",
+    filter_bio: "Link-in-Bio",
+    filter_services: "Послуги та запис",
+    demo_live: "Живе демо",
+    btn_view_demo: "Дивитись демо",
+    d1_tag: "Будівництво та нерухомість",
+    d1_title: "ArchBuild — Будівництво будинків і котеджів",
+    d1_desc: "Проєкти будинків із площею та цінами, етапи робіт, калькулятор кошторису та форма заявки.",
+    d1_price: "від 6 500 грн / $160",
+    d2_tag: "Експерт / Мікро-візитка",
+    d2_title: "CreatorCard — Персональна Bento-візитка",
+    d2_desc: "Альтернатива закритим bio-сервісам: плитки посилань, вибір пакетів, копіювання контакту та швидкий запит.",
+    d2_price: "від 3 000 грн / $75",
+    d3_tag: "Локальний сервіс та запис",
+    d3_title: "ServiceFlow — Візитка з онлайн-записом",
+    d3_desc: "Чіткий прайс, картки спеціалістів, FAQ, вибір зручного часу та форма бронювання.",
+    d3_price: "від 5 000 грн / $125",
+    formats_title: "Формати співпраці",
+    formats_desc: "Оберіть готовий комплект шаблону або запуск «під ключ».",
+    p1_title: "Готовий шаблон",
+    p1_price: "від 1 200 грн <span>/ $30</span>",
+    p1_f1: "Чисті вихідні файли (HTML, CSS, JS)",
+    p1_f2: "Адаптив під смартфон, планшет і ПК",
+    p1_f3: "Базова SEO-структура та Schema.org JSON-LD",
+    p1_f4: "Покрокова інструкція із запуску",
+    p1_cta: "Обрати шаблон",
+    p2_badge: "Найпопулярніший",
+    p2_title: "Сайт «Під ключ»",
+    p2_price: "від 5 000 грн <span>/ $130</span>",
+    p2_f1: "Адаптація кольорів, шрифтів і блоків під бренд",
+    p2_f2: "Наповнення вашими текстами, фото та цінами",
+    p2_f3: "Підключення заявок на Email або Telegram",
+    p2_f4: "Налаштування домену, SSL та Cloudflare Pages",
+    p2_f5: "Підготовка під пошуковики та ШІ-відповіді",
+    p2_cta: "Замовити під ключ",
+    faq_title: "Часті запитання",
+    faq1_q: "Скільки часу займає запуск сайту-візитки під ключ?",
+    faq1_a: "На базі перевіреної архітектури та готових модулів запуск займає 2–4 робочі дні після отримання ваших текстів, фото та контактів.",
+    faq2_q: "Чи потрібно щомісяця платити за хостинг або конструктор?",
+    faq2_a: "Ні. Сайти зібрані на чистому коді та працюють на Cloudflare Pages із безкоштовним SSL і CDN. Ви платите лише за свій домен раз на рік.",
+    faq3_q: "Як до мене приходитимуть заявки клієнтів?",
+    faq3_a: "Підключаємо швидку форму з миттєвою доставкою на пошту або в Telegram, а також прямі кнопки месенджерів чи запису.",
+    faq4_q: "Чим це краще за звичайний конструктор?",
+    faq4_a: "Швидше завантажується, не тягне зайвого коду, краще сприймається пошуковиками та ШІ й не прив’язує до щомісячної оренди конструктора.",
+    contact_title: "Запустимо ваш сайт?",
+    contact_desc: "Напишіть коротко про ваш бізнес або який шаблон сподобався — підкажу найкращий варіант і точну вартість.",
+    btn_tg: "Написати в Telegram",
+    btn_copy_email: "Скопіювати Email",
+    lbl_name: "Ваше ім'я",
+    lbl_contact: "Telegram або телефон",
+    lbl_msg: "Задача або ніша",
+    btn_submit: "Надіслати запит",
+    footer_copy: "© 2026 RUSLAN.DEV — Сайти-візитки та готові шаблони."
+  },
+  pl: {
+    nav_demos: "Dema",
+    nav_formats: "Oferta i ceny",
+    nav_faq: "FAQ",
+    nav_cta: "Zamów stronę",
+    hero_badge: "Wolne terminy • Wdrożenie od 2 dni",
+    hero_title: 'Wizytówki WWW, które <span class="gradient-text">dowożą klientów</span>, a nie tylko wiszą w sieci',
+    hero_sub: "Tworzę szybkie strony dla lokalnych firm, budownictwa i twórców. Bez ciężkich kreatorów, błyskawiczne ładowanie, SEO i widoczność w AI oraz działające formularze.",
+    hero_btn_demos: "Zobacz dema na żywo",
+    hero_btn_talk: "Omów projekt",
+    stat1_title: "Szybkie ładowanie",
+    stat1_desc: "Lekki, czysty kod bez zbędnych skryptów pod Core Web Vitals i konwersję na smartfonach.",
+    stat2_title: "Hosting i SSL",
+    stat2_desc: "Wdrożenie na globalnym CDN Cloudflare Pages — płacisz tylko za własną domenę raz w roku.",
+    stat3_title: "Widoczność w SEO i AI",
+    stat3_desc: "Dane strukturalne Schema.org i przejrzysta struktura odpowiedzi pod wyszukiwarki oraz AI.",
+    demos_title: "Gotowe szablony i dema",
+    demos_desc: "Kup czyste pliki szablonu lub zamów pełne dopasowanie pod swój biznes.",
+    filter_all: "Wszystkie",
+    filter_build: "Budownictwo",
+    filter_bio: "Link-in-Bio",
+    filter_services: "Usługi i zapisy",
+    demo_live: "Demo na żywo",
+    btn_view_demo: "Zobacz demo",
+    d1_tag: "Budownictwo i nieruchomości",
+    d1_title: "ArchBuild — Budowa domów i segmentów",
+    d1_desc: "Projekty domów z metrażem i ceną, etapy budowy, kalkulator kosztów oraz formularz wyceny.",
+    d1_price: "od $160 / 6 500 грн",
+    d2_tag: "Twórca / Mikro-wizytówka",
+    d2_title: "CreatorCard — Wizytówka Bento Link-in-Bio",
+    d2_desc: "Alternatywa dla zamkniętych serwisów bio: siatka linków, pakiety usług, kopiowanie kontaktu i szybkie zapytanie.",
+    d2_price: "od $75 / 3 000 грн",
+    d3_tag: "Usługi lokalne i zapisy",
+    d3_title: "ServiceFlow — Wizytówka z rezerwacją",
+    d3_desc: "Czytelny cennik, zespół specjalistów, FAQ, wybór godziny i formularz rezerwacji wizyty.",
+    d3_price: "od $125 / 5 000 грн",
+    formats_title: "Formy współpracy",
+    formats_desc: "Wybierz gotowy szablon lub wdrożenie pod klucz.",
+    p1_title: "Gotowy szablon",
+    p1_price: "od $30 <span>/ 1 200 грн</span>",
+    p1_f1: "Czyste pliki źródłowe (HTML, CSS, JS)",
+    p1_f2: "Responsywny układ na telefon, tablet i PC",
+    p1_f3: "Podstawy SEO i Schema.org JSON-LD",
+    p1_f4: "Instrukcja uruchomienia krok po kroku",
+    p1_cta: "Wybierz szablon",
+    p2_badge: "Najpopularniejszy",
+    p2_title: "Strona pod klucz",
+    p2_price: "od $130 <span>/ 5 000 грн</span>",
+    p2_f1: "Dopasowanie kolorów, typografii i sekcji do marki",
+    p2_f2: "Uzupełnienie Twoimi tekstami, zdjęciami i cennikiem",
+    p2_f3: "Formularze zapytań podpięte pod Email lub Telegram",
+    p2_f4: "Konfiguracja domeny, SSL i Cloudflare Pages",
+    p2_f5: "Przygotowanie pod wyszukiwarki i odpowiedzi AI",
+    p2_cta: "Zamów pod klucz",
+    faq_title: "Najczęstsze pytania",
+    faq1_q: "Ile trwa uruchomienie strony-wizytówki pod klucz?",
+    faq1_a: "Na bazie sprawdzonej architektury i modułów wdrożenie zajmuje zwykle 2–4 dni robocze po otrzymaniu materiałów i kontaktów.",
+    faq2_q: "Czy muszę płacić co miesiąc za hosting lub kreator?",
+    faq2_a: "Nie. Strony działają na czystym kodzie w Cloudflare Pages z darmowym SSL i CDN — opłacasz tylko własną domenę raz w roku.",
+    faq3_q: "Jak będą trafiać do mnie zapytania klientów?",
+    faq3_a: "Podpinamy szybki formularz wysyłający zgłoszenia na maila lub Telegram oraz bezpośrednie przyciski komunikatorów lub rezerwacji.",
+    faq4_q: "Dlaczego to lepsze niż zwykły kreator?",
+    faq4_a: "Ładuje się szybciej, nie generuje zbędnego kodu, lepiej wypada w SEO i AI oraz nie uzależnia od miesięcznego abonamentu.",
+    contact_title: "Uruchamiamy Twoją stronę?",
+    contact_desc: "Napisz krótko o swojej firmie lub wybranym szablonie — doradzę najlepsze rozwiązanie i podam wycenę.",
+    btn_tg: "Napisz na Telegramie",
+    btn_copy_email: "Kopiuj Email",
+    lbl_name: "Twoje imię",
+    lbl_contact: "Telegram lub telefon",
+    lbl_msg: "Zadanie lub branża",
+    btn_submit: "Wyślij zapytanie",
+    footer_copy: "© 2026 RUSLAN.DEV — Strony-wizytówki i gotowe szablony."
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const langBtns = document.querySelectorAll('.lang-btn');
+  const savedLang = localStorage.getItem('preferred_lang') || 'en';
+
+  function applyLanguage(lang) {
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    document.documentElement.lang = lang;
+    localStorage.setItem('preferred_lang', lang);
+
+    langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[key] !== undefined) {
+        el.innerHTML = dict[key];
+      }
+    });
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+  });
+
+  applyLanguage(savedLang);
+
+  // Фільтр демок
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const demoCards = document.querySelectorAll('.demo-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const category = btn.dataset.filter;
+      demoCards.forEach(card => {
+        card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+      });
+    });
+  });
+
+  // Копіювання Email
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = '✓ ' + email;
+        setTimeout(() => applyLanguage(localStorage.getItem('preferred_lang') || 'en'), 2000);
+      } catch {
+        copyBtn.textContent = email;
+      }
+    });
+  }
+
+  // Відправка форми через Web3Forms
+  const form = document.getElementById('leadForm');
+  const statusEl = document.getElementById('formStatus');
+
+  if (form && statusEl) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = '...';
+
+      const formData = new FormData(form);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          statusEl.textContent = '✓ Sent! / Надіслано! / Wysłano!';
+          form.reset();
+        } else {
+          statusEl.textContent = 'Error sending form. Please message on Telegram.';
+        }
+      } catch {
+        statusEl.textContent = 'Network error. Please message on Telegram.';
+      }
+    });
+  }
+});
