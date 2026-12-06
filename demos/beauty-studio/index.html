@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeautyStudio — Студія краси та онлайн-запис</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    (function() {
+      const t = localStorage.getItem('preferred_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0b0d12; --surface: #131722; --surface-2: #1a1f2e; --border: rgba(255,255,255,0.09);
+      --text: #f3f5f8; --muted: #9ca3af; --accent: #a855f7; --accent-soft: rgba(168,85,247,0.16);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fb; --surface: #ffffff; --surface-2: #f8fafc; --border: rgba(15,23,42,0.1);
+      --text: #0f172a; --muted: #475569; --accent: #9333ea; --accent-soft: rgba(147,51,234,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 64px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; }
+    .brand span { color: var(--accent); }
+    .back { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .controls { display: flex; gap: 8px; align-items: center; }
+    .pill-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 6px 11px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
+    .pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); margin-bottom: 10px; }
+    .sub { color: var(--muted); max-width: 640px; margin-bottom: 28px; }
+
+    /* Masters */
+    .masters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 32px; }
+    .master-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: 0.2s; }
+    .master-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .master-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #a855f7, #ec4899); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .master-card small { display: block; color: var(--muted); font-size: 0.8rem; }
+
+    /* Menu + Booking Split */
+    .studio-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .cat-tabs { display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; }
+    .proc-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; }
+    .proc-item.hidden { display: none; }
+    .proc-meta { font-size: 0.8rem; color: var(--muted); }
+    .add-btn { background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+    .add-btn.added { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Slots */
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+    .slot-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; cursor: pointer; font-size: 0.84rem; }
+    .slot-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+    .total-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .total-bar strong { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; color: var(--accent); }
+    form { display: flex; flex-direction: column; gap: 10px; }
+    input { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit; }
+    .btn { background: var(--accent); color: #fff; font-weight: 700; border: none; border-radius: 10px; padding: 12px; cursor: pointer; }
+    @media (max-width: 860px) { .masters-grid, .studio-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="../../index.html" class="back" data-i18n="back">← Назад до портфоліо</a>
+      <div class="brand">VELVET <span>BEAUTY</span></div>
+      <div class="controls">
+        <button type="button" class="pill-btn" id="themeBtn">🌓</button>
+        <button type="button" class="pill-btn lang" data-lang="uk">UA</button>
+        <button type="button" class="pill-btn lang" data-lang="en">EN</button>
+        <button type="button" class="pill-btn lang" data-lang="pl">PL</button>
+      </div>
+    </header>
+
+    <h1 data-i18n="title">Студія краси та естетики з онлайн-записом</h1>
+    <p class="sub" data-i18n="sub">Оберіть майстра, зберіть комплекс процедур та забронюйте вільне вікно без очікування відповіді адміністратора.</p>
+
+    <h3 style="margin-bottom:10px;" data-i18n="m_title">1. Оберіть майстра</h3>
+    <div class="masters-grid">
+      <div class="master-card active" data-master="Олена К. (Топ-стиліст)">
+        <div class="avatar">ОК</div>
+        <div><strong>Олена К.</strong><small>Топ-стиліст • 7 років досвіду ★ 5.0</small></div>
+      </div>
+      <div class="master-card" data-master="Марія В. (Nail-експерт)">
+        <div class="avatar">МВ</div>
+        <div><strong>Марія В.</strong><small>Nail-експерт • 5 років досвіду ★ 4.9</small></div>
+      </div>
+      <div class="master-card" data-master="Анна Д. (Косметолог)">
+        <div class="avatar">АД</div>
+        <div><strong>Анна Д.</strong><small>Косметолог-естетист • 6 років ★ 5.0</small></div>
+      </div>
+    </div>
+
+    <div class="studio-layout">
+      <div class="card">
+        <h3 data-i18n="p_title">2. Оберіть процедури</h3>
+        <div class="cat-tabs">
+          <button type="button" class="pill-btn active cat-btn" data-cat="all">Усі</button>
+          <button type="button" class="pill-btn cat-btn" data-cat="hair">Волосся</button>
+          <button type="button" class="pill-btn cat-btn" data-cat="nails">Нігті</button>
+          <button type="button" class="pill-btn cat-btn" data-cat="face">Обличчя</button>
+        </div>
+
+        <div class="proc-item" data-cat="hair" data-price="30" data-min="60" data-title="Стрижка + укладка">
+          <div><strong>Стрижка + салонна укладка</strong><div class="proc-meta">60 хв • $30 / 120 zł</div></div>
+          <button type="button" class="add-btn added">✓ Обрано</button>
+        </div>
+
+        <div class="proc-item" data-cat="hair" data-price="55" data-min="90" data-title="Відновлення волосся Olaplex">
+          <div><strong>Глибоке відновлення Olaplex</strong><div class="proc-meta">90 хв • $55 / 220 zł</div></div>
+          <button type="button" class="add-btn">+ Додати</button>
+        </div>
+
+        <div class="proc-item" data-cat="nails" data-price="28" data-min="75" data-title="Комбі-манікюр + гель-лак">
+          <div><strong>Комбі-манікюр + укріплення гелем</strong><div class="proc-meta">75 хв • $28 / 110 zł</div></div>
+          <button type="button" class="add-btn">+ Додати</button>
+        </div>
+
+        <div class="proc-item" data-cat="face" data-price="40" data-min="60" data-title="Пілінг та зволоження обличчя">
+          <div><strong>Атравматична чистка + зволоження</strong><div class="proc-meta">60 хв • $40 / 160 zł</div></div>
+          <button type="button" class="add-btn">+ Додати</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="t_title">3. Вільні вікна сьогодні</h3>
+        <div class="slots">
+          <button type="button" class="slot-btn">11:00</button>
+          <button type="button" class="slot-btn active">13:30</button>
+          <button type="button" class="slot-btn">16:00</button>
+          <button type="button" class="slot-btn">18:15</button>
+        </div>
+
+        <div class="total-bar">
+          <div><span style="font-size:0.8rem;color:var(--muted);">Разом:</span><div id="durOut" style="font-size:0.85rem;">60 хв</div></div>
+          <strong id="sumOut">$30</strong>
+        </div>
+
+        <form id="demoForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="04c40f88-df5e-4d4c-88ae-9ac33f4743bd">
+          <input type="hidden" name="subject" value="Demo Lead: BeautyStudio">
+          <input type="hidden" id="bookingPayload" name="booking_details">
+          <input type="text" name="name" placeholder="Ваше ім'я" required>
+          <input type="text" name="contact" placeholder="Instagram / Telegram / Телефон" required>
+          <button type="submit" class="btn" data-i18n="cta">Підтвердити запис</button>
+          <p id="status" style="color:var(--accent);font-size:0.86rem;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      uk: { back: "← Назад до портфоліо", title: "Студія краси та естетики з онлайн-записом", sub: "Оберіть майстра, зберіть комплекс процедур та забронюйте вільне вікно без очікування відповіді адміністратора.", m_title: "1. Оберіть майстра", p_title: "2. Оберіть процедури", t_title: "3. Вільні вікна сьогодні", cta: "Підтвердити запис" },
+      en: { back: "← Back to portfolio", title: "Beauty & Aesthetics Studio with Instant Booking", sub: "Pick your specialist, combine treatments, and lock in an open time slot with zero waiting.", m_title: "1. Choose specialist", p_title: "2. Select treatments", t_title: "3. Open slots today", cta: "Confirm booking" },
+      pl: { back: "← Powrót do portfolio", title: "Studio urody i estetyki z rezerwacją online", sub: "Wybierz specjalistę, połącz zabiegi i zarezerwuj wolną godzinę bez czekania.", m_title: "1. Wybierz specjalistę", p_title: "2. Wybierz zabiegi", t_title: "3. Wolne godziny dziś", cta: "Potwierdź wizytę" }
+    };
+    const savedLang = localStorage.getItem('preferred_lang') || 'uk';
+    function setLang(l) {
+      const d = I18N[l] || I18N.uk;
+      localStorage.setItem('preferred_lang', l);
+      document.querySelectorAll('.lang').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+      document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+    }
+    document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    setLang(savedLang);
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const next = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('preferred_theme', next);
+    });
+
+    let selectedMaster = "Олена К. (Топ-стиліст)", selectedSlot = "13:30";
+    document.querySelectorAll('.master-card').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.master-card').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        selectedMaster = c.dataset.master;
+        updateBooking();
+      });
+    });
+
+    document.querySelectorAll('.slot-btn').forEach(s => {
+      s.addEventListener('click', () => {
+        document.querySelectorAll('.slot-btn').forEach(x => x.classList.remove('active'));
+        s.classList.add('active');
+        selectedSlot = s.textContent;
+        updateBooking();
+      });
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const cat = b.dataset.cat;
+        document.querySelectorAll('.proc-item').forEach(p => p.classList.toggle('hidden', cat !== 'all' && p.dataset.cat !== cat));
+      });
+    });
+
+    document.querySelectorAll('.proc-item').forEach(item => {
+      const btn = item.querySelector('.add-btn');
+      btn.addEventListener('click', () => {
+        const active = btn.classList.toggle('added');
+        btn.textContent = active ? '✓ Обрано' : '+ Додати';
+        updateBooking();
+      });
+    });
+
+    function updateBooking() {
+      let sum = 0, mins = 0, list = [];
+      document.querySelectorAll('.proc-item').forEach(item => {
+        if (item.querySelector('.add-btn').classList.contains('added')) {
+          sum += Number(item.dataset.price);
+          mins += Number(item.dataset.min);
+          list.push(item.dataset.title);
+        }
+      });
+      document.getElementById('sumOut').textContent = '$' + sum;
+      document.getElementById('durOut').textContent = mins + ' хв';
+      document.getElementById('bookingPayload').value = `${selectedMaster} | ${selectedSlot} | ${list.join(', ')} | $${sum}`;
+    }
+    updateBooking();
+
+    const f = document.getElementById('demoForm'), st = document.getElementById('status');
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); st.textContent = '...';
+      try { const r = await fetch(f.action, { method: 'POST', body: new FormData(f) }); const j = await r.json();
+        st.textContent = j.success ? '✓ Запис підтверджено!' : 'Error'; if (j.success) f.reset();
+      } catch { st.textContent = 'Network error'; }
+    });
+  </script>
+</body>
+</html>

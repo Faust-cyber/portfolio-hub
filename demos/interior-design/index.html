@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InteriorPro — Архітектура та Ремонт під ключ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    (function() {
+      const t = localStorage.getItem('preferred_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0b0d12; --surface: #131722; --surface-2: #191f2e; --border: rgba(255,255,255,0.09);
+      --text: #f3f5f8; --muted: #9ca3af; --accent: #ec4899; --accent-soft: rgba(236,72,153,0.14);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fb; --surface: #ffffff; --surface-2: #f8fafc; --border: rgba(15,23,42,0.1);
+      --text: #0f172a; --muted: #475569; --accent: #db2777; --accent-soft: rgba(219,39,119,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 64px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; }
+    .brand span { color: var(--accent); }
+    .back { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .back:hover { color: var(--text); }
+    .controls { display: flex; gap: 8px; align-items: center; }
+    .pill-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 6px 11px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
+    .pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 12px; max-width: 780px; }
+    .sub { color: var(--muted); max-width: 650px; margin-bottom: 28px; }
+
+    /* Portfolio Filter */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 38px; }
+    .proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: 0.25s; }
+    .proj-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .proj-card.hidden { display: none; }
+    .proj-visual { height: 135px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .pv-1 { background: linear-gradient(135deg, #3b1d36, #111827); }
+    .pv-2 { background: linear-gradient(135deg, #1e293b, #0f172a); }
+    .pv-3 { background: linear-gradient(135deg, #31102f, #18181b); }
+    .proj-badge { align-self: flex-start; background: rgba(0,0,0,0.55); color: #fff; font-size: 0.74rem; padding: 3px 10px; border-radius: 999px; }
+    .proj-meta { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; color: #f9a8d4; font-weight: 700; }
+    .proj-body { padding: 16px; }
+    .proj-body p { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
+
+    /* Calculator */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 32px; }
+    .calc-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
+    .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 16px; }
+    .tier-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 11px; padding: 10px; cursor: pointer; text-align: left; }
+    .tier-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .tier-btn strong { display: block; font-size: 0.9rem; }
+    .tier-btn span { font-size: 0.78rem; color: var(--muted); }
+    .result-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .big-price { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: var(--accent); margin: 6px 0; }
+
+    /* Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 32px; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .step-num { font-family: 'Space Grotesk', sans-serif; color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+    .step h4 { margin: 6px 0 4px; font-size: 0.95rem; }
+    .step p { font-size: 0.82rem; color: var(--muted); }
+
+    form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; margin-top: 14px; }
+    input { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-family: inherit; }
+    .btn { background: var(--accent); color: #fff; font-weight: 700; border: none; border-radius: 10px; padding: 11px 22px; cursor: pointer; }
+    @media (max-width: 860px) { .projects-grid, .calc-grid, .steps-grid, form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="../../index.html" class="back" data-i18n="back">← Назад до портфоліо</a>
+      <div class="brand">INTERIOR<span>PRO</span></div>
+      <div class="controls">
+        <button type="button" class="pill-btn" id="themeBtn">🌓</button>
+        <button type="button" class="pill-btn lang" data-lang="uk">UA</button>
+        <button type="button" class="pill-btn lang" data-lang="en">EN</button>
+        <button type="button" class="pill-btn lang" data-lang="pl">PL</button>
+      </div>
+    </header>
+
+    <h1 data-i18n="title">Дизайн інтер'єру та ремонт квартир з фіксованим кошторисом</h1>
+    <p class="sub" data-i18n="sub">Від планування і 3D-візуалізації до здачі об'єкта з меблями. Щотижневий фото- та відеозвіт з об'єкта.</p>
+
+    <div class="filter-tabs">
+      <button type="button" class="pill-btn active f-btn" data-cat="all" data-i18n="f_all">Усі проєкти</button>
+      <button type="button" class="pill-btn f-btn" data-cat="apt" data-i18n="f_apt">Квартири</button>
+      <button type="button" class="pill-btn f-btn" data-cat="house" data-i18n="f_house">Будинки</button>
+    </div>
+
+    <div class="projects-grid">
+      <article class="proj-card" data-cat="apt">
+        <div class="proj-visual pv-1">
+          <span class="proj-badge">ЖК Avalon • 78 м²</span>
+          <span class="proj-meta">Термін: 65 днів</span>
+        </div>
+        <div class="proj-body">
+          <h3>Мінімалізм у світлих тонах</h3>
+          <p>Перепланування, прихований монтаж дверей, тепла підлога та корпусні меблі на замовлення.</p>
+        </div>
+      </article>
+      <article class="proj-card" data-cat="house">
+        <div class="proj-visual pv-2">
+          <span class="proj-badge">Котедж • 165 м²</span>
+          <span class="proj-meta">Термін: 95 днів</span>
+        </div>
+        <div class="proj-body">
+          <h3>Двоповерховий будинок з терасою</h3>
+          <p>Повний дизайн-проєкт, інженерія, трекове освітлення та натуральний шпон у вітальні.</p>
+        </div>
+      </article>
+      <article class="proj-card" data-cat="apt">
+        <div class="proj-visual pv-3">
+          <span class="proj-badge">Студія • 44 м²</span>
+          <span class="proj-meta">Термін: 42 дні</span>
+        </div>
+        <div class="proj-body">
+          <h3>Смарт-квартира під оренду</h3>
+          <p>Антивандальні матеріали, продумане зберігання та повна комплектація технікою.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="calc_t">Калькулятор вартості робіт</h2>
+      <div class="calc-grid">
+        <div>
+          <label style="display:block;margin-top:12px;font-size:0.9rem;">Площа приміщення: <strong id="areaTxt">70</strong> м²</label>
+          <input type="range" id="areaInp" min="25" max="250" value="70" style="width:100%;margin:8px 0 14px;">
+          <div class="tier-row">
+            <button type="button" class="tier-btn" data-rate="30">
+              <strong>Дизайн 3D</strong>
+              <span>$30 / м²</span>
+            </button>
+            <button type="button" class="tier-btn active" data-rate="135">
+              <strong>Ремонт Комфорт</strong>
+              <span>$135 / м²</span>
+            </button>
+            <button type="button" class="tier-btn" data-rate="190">
+              <strong>Преміум Під ключ</strong>
+              <span>$190 / м²</span>
+            </button>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;">
+            <input type="checkbox" id="addDesign" checked> Додати авторський нагляд (+$15/м²)
+          </label>
+        </div>
+        <div class="result-box">
+          <span style="font-size:0.86rem;color:var(--muted);" data-i18n="est_lbl">Орієнтовний бюджет:</span>
+          <div class="big-price" id="budgetOut">$10 500</div>
+          <p style="font-size:0.82rem;color:var(--muted);" data-i18n="est_sub">Оплата поетапно: 4 фактурні акти виконаних робіт.</p>
+        </div>
+      </div>
+
+      <form id="demoForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="04c40f88-df5e-4d4c-88ae-9ac33f4743bd">
+        <input type="hidden" name="subject" value="Demo Lead: InteriorPro">
+        <input type="hidden" id="calcSummary" name="calculation">
+        <input type="text" name="name" placeholder="Ваше ім'я" required>
+        <input type="text" name="contact" placeholder="Телефон або Telegram" required>
+        <button type="submit" class="btn" data-i18n="cta">Викликати замірника</button>
+      </form>
+      <p id="status" style="color:var(--accent);font-size:0.88rem;margin-top:8px;"></p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step"><span class="step-num">01</span><h4>Замір та планування</h4><p>Виїзд інженера, лазерний обмір та 3 варіанти планування.</p></div>
+      <div class="step"><span class="step-num">02</span><h4>3D та кошторис</h4><p>Фотореалістичні рендери та точна таблиця матеріалів.</p></div>
+      <div class="step"><span class="step-num">03</span><h4>Ремонтні роботи</h4><p>Чорнові та чистові роботи з технічним наглядом.</p></div>
+      <div class="step"><span class="step-num">04</span><h4>Комплектація</h4><p>Монтаж меблів, світла, клінінг та передача ключів.</p></div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      uk: { back: "← Назад до портфоліо", title: "Дизайн інтер'єру та ремонт квартир з фіксованим кошторисом", sub: "Від планування і 3D-візуалізації до здачі об'єкта з меблями. Щотижневий фото- та відеозвіт з об'єкта.", f_all: "Усі проєкти", f_apt: "Квартири", f_house: "Будинки", calc_t: "Калькулятор вартості робіт", est_lbl: "Орієнтовний бюджет:", est_sub: "Оплата поетапно: 4 фактурні акти виконаних робіт.", cta: "Викликати замірника" },
+      en: { back: "← Back to portfolio", title: "Interior Design & Turnkey Renovation with Fixed Budget", sub: "From floor plans and 3D renders to final furnishing. Weekly photo & video progress reports.", f_all: "All projects", f_apt: "Apartments", f_house: "Houses", calc_t: "Renovation Cost Calculator", est_lbl: "Estimated budget:", est_sub: "Milestone payments in 4 transparent stages.", cta: "Book measurement" },
+      pl: { back: "← Powrót do portfolio", title: "Projektowanie wnętrz i remonty pod klucz ze stałym budżetem", sub: "Od układu funkcjonalnego i 3D po montaż mebli. Cotygodniowe raporty z budowy.", f_all: "Wszystkie", f_apt: "Mieszkania", f_house: "Domy", calc_t: "Kalkulator kosztów remontu", est_lbl: "Szacowany budżet:", est_sub: "Płatność etapami po odbiorze prac.", cta: "Zamów pomiar" }
+    };
+    const savedLang = localStorage.getItem('preferred_lang') || 'uk';
+    function setLang(l) {
+      const d = I18N[l] || I18N.uk;
+      localStorage.setItem('preferred_lang', l);
+      document.querySelectorAll('.lang').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+      document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+    }
+    document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    setLang(savedLang);
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const next = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('preferred_theme', next);
+    });
+
+    // Project filter
+    document.querySelectorAll('.f-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const c = btn.dataset.cat;
+        document.querySelectorAll('.proj-card').forEach(p => p.classList.toggle('hidden', c !== 'all' && p.dataset.cat !== c));
+      });
+    });
+
+    // Calc
+    let rate = 135;
+    const areaInp = document.getElementById('areaInp'), areaTxt = document.getElementById('areaTxt');
+    const addDesign = document.getElementById('addDesign'), budgetOut = document.getElementById('budgetOut');
+    const calcSummary = document.getElementById('calcSummary');
+    document.querySelectorAll('.tier-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.tier-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        rate = Number(b.dataset.rate);
+        updateCalc();
+      });
+    });
+    function updateCalc() {
+      const m2 = Number(areaInp.value);
+      const extra = addDesign.checked ? 15 : 0;
+      const sum = m2 * (rate + extra);
+      areaTxt.textContent = m2;
+      budgetOut.textContent = '$' + sum.toLocaleString('en-US');
+      calcSummary.value = `${m2} m2 @ $${rate + extra}/m2 = $${sum}`;
+    }
+    areaInp.addEventListener('input', updateCalc);
+    addDesign.addEventListener('change', updateCalc);
+    updateCalc();
+
+    const f = document.getElementById('demoForm'), st = document.getElementById('status');
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); st.textContent = '...';
+      try { const r = await fetch(f.action, { method: 'POST', body: new FormData(f) }); const j = await r.json();
+        st.textContent = j.success ? '✓ Заявку на замір надіслано!' : 'Error'; if (j.success) { f.reset(); updateCalc(); }
+      } catch { st.textContent = 'Network error'; }
+    });
+  </script>
+</body>
+</html>

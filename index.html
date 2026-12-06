@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +17,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
+  <script>
+    // Застосовуємо збережену тему миттєво, щоб не було миготіння
+    (function() {
+      const savedTheme = localStorage.getItem('preferred_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
 
   <script type="application/ld+json">
   {
@@ -74,6 +82,11 @@
         <a href="#faq" data-i18n="nav_faq">FAQ</a>
       </nav>
       <div class="header-controls">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Switch theme">
+          <span class="theme-icon icon-moon">🌙</span>
+          <span class="theme-icon icon-sun">☀️</span>
+        </button>
+
         <div class="lang-switcher" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-lang="uk">UA</button>
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
@@ -98,17 +111,17 @@
       </div>
 
       <div class="bento-stats">
-        <article class="bento-card">
+        <article class="bento-card interactive-card">
           <span class="stat-num">&lt; 1.0s</span>
           <h3 data-i18n="stat1_title">Instant loading</h3>
           <p data-i18n="stat1_desc">Clean lightweight code without heavy scripts for strong Core Web Vitals and mobile conversion.</p>
         </article>
-        <article class="bento-card">
+        <article class="bento-card interactive-card">
           <span class="stat-num">$0/mo</span>
           <h3 data-i18n="stat2_title">Hosting &amp; SSL</h3>
           <p data-i18n="stat2_desc">Deployed on Cloudflare Pages global CDN — you only pay for your domain name once a year.</p>
         </article>
-        <article class="bento-card">
+        <article class="bento-card interactive-card">
           <span class="stat-num">SEO + GEO</span>
           <h3 data-i18n="stat3_title">Search &amp; AI visibility</h3>
           <p data-i18n="stat3_desc">Structured Schema.org markup and clear answer blocks built for search engines and AI assistants.</p>
@@ -116,7 +129,7 @@
       </div>
     </section>
 
-    <!-- DEMOS PORTFOLIO SECTION -->
+    <!-- DEMOS PORTFOLIO SECTION (6 COMPACT CARDS) -->
     <section id="demos" class="section container">
       <div class="section-head">
         <div>
@@ -124,58 +137,185 @@
           <p class="section-desc" data-i18n="demos_desc">Buy clean template files or order full customization for your business.</p>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter by niche">
-          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
-          <button type="button" class="filter-btn" data-filter="construction" data-i18n="filter_build">Construction</button>
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">All (6)</button>
+          <button type="button" class="filter-btn" data-filter="construction" data-i18n="filter_build">Construction &amp; Interior</button>
+          <button type="button" class="filter-btn" data-filter="services" data-i18n="filter_services">Services &amp; Auto</button>
           <button type="button" class="filter-btn" data-filter="personal" data-i18n="filter_bio">Link-in-Bio</button>
-          <button type="button" class="filter-btn" data-filter="services" data-i18n="filter_services">Services &amp; Booking</button>
         </div>
       </div>
 
       <div class="demos-grid" id="demosGrid">
-        <!-- DEMO 1 -->
-        <article class="demo-card" data-category="construction">
+        <!-- DEMO 1: Construction -->
+        <article class="demo-card interactive-card" data-category="construction">
           <div class="demo-thumb thumb-build">
-            <span class="demo-tag" data-i18n="d1_tag">Construction &amp; Real Estate</span>
-            <span class="demo-status" data-i18n="demo_live">Live demo</span>
+            <div class="thumb-top">
+              <span class="demo-tag" data-i18n="d1_tag">Construction</span>
+              <span class="demo-status" data-i18n="demo_live">Live demo</span>
+            </div>
+            <div class="mock-ui mock-build" aria-hidden="true">
+              <div class="mock-house">
+                <svg viewBox="0 0 120 74" fill="none">
+                  <path d="M12 36L60 8L108 36" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="24" y="34" width="72" height="34" rx="4" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+                  <rect x="34" y="42" width="18" height="14" rx="2" fill="#38bdf8" fill-opacity="0.35"/>
+                  <rect x="64" y="42" width="20" height="26" rx="2" fill="#0ea5e9" fill-opacity="0.5"/>
+                </svg>
+              </div>
+              <div class="mock-specs">
+                <span class="mock-pill">145 m² • A+</span>
+                <span class="mock-bar w-80"></span>
+                <span class="mock-cta-chip">Calc: $84k</span>
+              </div>
+            </div>
           </div>
           <div class="demo-body">
             <h3 data-i18n="d1_title">ArchBuild — House &amp; Cottage Construction</h3>
             <p data-i18n="d1_desc">House models with area and pricing, build stages, interactive cost calculator, and estimate request form.</p>
             <div class="demo-actions">
               <a href="demos/house-build/index.html" class="btn btn-sm btn-primary" data-i18n="btn_view_demo">View demo</a>
-              <span class="price-tag" data-i18n="d1_price">from $160 / 6 500 грн</span>
+              <span class="price-tag" data-i18n="d1_price">from $180 / 7 500 грн</span>
             </div>
           </div>
         </article>
 
-        <!-- DEMO 2 -->
-        <article class="demo-card" data-category="personal">
+        <!-- DEMO 2: Bento Bio -->
+        <article class="demo-card interactive-card" data-category="personal">
           <div class="demo-thumb thumb-bento">
-            <span class="demo-tag" data-i18n="d2_tag">Creator / Micro Card</span>
-            <span class="demo-status" data-i18n="demo_live">Live demo</span>
+            <div class="thumb-top">
+              <span class="demo-tag" data-i18n="d2_tag">Creator / Bio</span>
+              <span class="demo-status" data-i18n="demo_live">Live demo</span>
+            </div>
+            <div class="mock-ui mock-bento" aria-hidden="true">
+              <div class="bento-tile main-tile">
+                <span class="mock-avatar"></span>
+                <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+                  <span class="mock-bar w-70"></span>
+                  <span class="mock-bar w-50"></span>
+                </div>
+              </div>
+              <div class="bento-tile"><span>TG</span></div>
+              <div class="bento-tile accent-tile"><span>YT</span></div>
+            </div>
           </div>
           <div class="demo-body">
             <h3 data-i18n="d2_title">CreatorCard — Personal Bento Link-in-Bio</h3>
-            <p data-i18n="d2_desc">Clean alternative to closed bio tools: link grid, selectable service packages, one-click handle copy, and quick inquiry.</p>
+            <p data-i18n="d2_desc">Link grid, selectable service packages, one-click handle copy, and quick inquiry form.</p>
             <div class="demo-actions">
               <a href="demos/link-bento/index.html" class="btn btn-sm btn-primary" data-i18n="btn_view_demo">View demo</a>
-              <span class="price-tag" data-i18n="d2_price">from $75 / 3 000 грн</span>
+              <span class="price-tag" data-i18n="d2_price">from $95 / 3 900 грн</span>
             </div>
           </div>
         </article>
 
-        <!-- DEMO 3 -->
-        <article class="demo-card" data-category="services">
+        <!-- DEMO 3: Local Service -->
+        <article class="demo-card interactive-card" data-category="services">
           <div class="demo-thumb thumb-service">
-            <span class="demo-tag" data-i18n="d3_tag">Local Service &amp; Booking</span>
-            <span class="demo-status" data-i18n="demo_live">Live demo</span>
+            <div class="thumb-top">
+              <span class="demo-tag" data-i18n="d3_tag">Local Service</span>
+              <span class="demo-status" data-i18n="demo_live">Live demo</span>
+            </div>
+            <div class="mock-ui mock-service" aria-hidden="true">
+              <div class="mock-slot-row">
+                <span class="slot">10:00</span>
+                <span class="slot active">12:30</span>
+                <span class="slot">15:00</span>
+              </div>
+              <div class="mock-service-card">
+                <span class="mock-bar w-70"></span>
+                <span class="mock-price-badge">150 zł / 1 500 ₴</span>
+              </div>
+            </div>
           </div>
           <div class="demo-body">
             <h3 data-i18n="d3_title">ServiceFlow — Local Service with Booking</h3>
             <p data-i18n="d3_desc">Transparent price list, team profiles, FAQ accordion, time-slot selector, and booking request form.</p>
             <div class="demo-actions">
               <a href="demos/local-booking/index.html" class="btn btn-sm btn-primary" data-i18n="btn_view_demo">View demo</a>
-              <span class="price-tag" data-i18n="d3_price">from $125 / 5 000 грн</span>
+              <span class="price-tag" data-i18n="d3_price">from $150 / 6 200 грн</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- DEMO 4: Auto Service & Detailing -->
+        <article class="demo-card interactive-card" data-category="services">
+          <div class="demo-thumb thumb-auto">
+            <div class="thumb-top">
+              <span class="demo-tag" data-i18n="d4_tag">Auto &amp; Detailing</span>
+              <span class="demo-status" data-i18n="demo_soon">Template</span>
+            </div>
+            <div class="mock-ui mock-auto" aria-hidden="true">
+              <div class="mock-auto-row">
+                <span class="auto-badge">STO / DETAILING</span>
+                <span class="auto-dot"></span>
+              </div>
+              <div class="mock-auto-bars">
+                <span class="mock-bar w-80"></span>
+                <span class="mock-cta-chip chip-amber">Book Diagnostics</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d4_title">AutoCare — Car Service &amp; Detailing</h3>
+            <p data-i18n="d4_desc">Service packages by car class, before/after gallery, interactive service selector, and instant callback.</p>
+            <div class="demo-actions">
+              <a href="demos/auto-service/index.html" class="btn btn-sm btn-primary" data-i18n="btn_view_demo">View demo</a>
+              <span class="price-tag" data-i18n="d4_price">from $160 / 6 500 грн</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- DEMO 5: Interior & Renovation -->
+        <article class="demo-card interactive-card" data-category="construction">
+          <div class="demo-thumb thumb-interior">
+            <div class="thumb-top">
+              <span class="demo-tag" data-i18n="d5_tag">Interior &amp; Repair</span>
+              <span class="demo-status" data-i18n="demo_soon">Template</span>
+            </div>
+            <div class="mock-ui mock-interior" aria-hidden="true">
+              <div class="interior-grid">
+                <div class="int-box"><span>3D</span></div>
+                <div class="int-lines">
+                  <span class="mock-pill" style="color:#f472b6;">Turnkey Repair</span>
+                  <span class="mock-bar w-80"></span>
+                  <span class="mock-bar w-60"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d5_title">InteriorPro — Design &amp; Apartment Renovation</h3>
+            <p data-i18n="d5_desc">Project portfolio, renovation cost estimator per m², work timeline, and free measurement booking.</p>
+            <div class="demo-actions">
+              <a href="demos/interior-design/index.html" class="btn btn-sm btn-primary" data-i18n="btn_view_demo">View demo</a>
+              <span class="price-tag" data-i18n="d5_price">from $170 / 7 000 грн</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- DEMO 6: Beauty & Wellness -->
+        <article class="demo-card interactive-card" data-category="services">
+          <div class="demo-thumb thumb-beauty">
+            <div class="thumb-top">
+              <span class="demo-tag" data-i18n="d6_tag">Beauty &amp; Wellness</span>
+              <span class="demo-status" data-i18n="demo_soon">Template</span>
+            </div>
+            <div class="mock-ui mock-beauty" aria-hidden="true">
+              <div class="mock-service-card">
+                <span class="mock-bar w-60"></span>
+                <span class="mock-price-badge" style="color:#c084fc;">-15% 1st visit</span>
+              </div>
+              <div class="mock-slot-row">
+                <span class="slot active" style="background:#a855f7;color:#fff;">Booksy / TG</span>
+                <span class="slot">Price list</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d6_title">BeautyStudio — Salon &amp; Master Portfolio</h3>
+            <p data-i18n="d6_desc">Procedure catalog, master cards, Instagram gallery grid, gift certificates, and direct booking button.</p>
+            <div class="demo-actions">
+              <a href="demos/beauty-studio/index.html" class="btn btn-sm btn-primary" data-i18n="btn_view_demo">View demo</a>
+              <span class="price-tag" data-i18n="d6_price">from $140 / 5 800 грн</span>
             </div>
           </div>
         </article>
@@ -185,37 +325,54 @@
     <!-- FORMATS & PRICING -->
     <section id="formats" class="section container">
       <h2 data-i18n="formats_title">How we can work together</h2>
-      <p class="section-desc" data-i18n="formats_desc">Choose a ready template pack or turnkey customization with launch.</p>
+      <p class="section-desc" data-i18n="formats_desc">Choose a ready template pack, turnkey launch, or full multilingual setup.</p>
 
       <div class="pricing-grid">
-        <article class="bento-card pricing-card">
+        <!-- TIER 1 -->
+        <article class="bento-card pricing-card interactive-card">
           <div class="pricing-header">
             <h3 data-i18n="p1_title">Ready Template</h3>
-            <p class="price" data-i18n="p1_price">from $30 <span>/ 1 200 грн</span></p>
+            <p class="price" data-i18n="p1_price">from $45 <span>/ 1 900 грн</span></p>
           </div>
           <ul class="feature-list">
             <li data-i18n="p1_f1">Clean source files (HTML, CSS, JS)</li>
-            <li data-i18n="p1_f2">Responsive layout for mobile, tablet &amp; desktop</li>
-            <li data-i18n="p1_f3">Base SEO structure &amp; Schema.org JSON-LD</li>
-            <li data-i18n="p1_f4">Step-by-step setup guide</li>
+            <li data-i18n="p1_f2">Responsive layout (mobile &amp; PC)</li>
+            <li data-i18n="p1_f3">Base SEO &amp; Schema.org JSON-LD</li>
+            <li data-i18n="p1_f4">Step-by-step self-launch guide</li>
           </ul>
-          <a href="#contact" class="btn btn-secondary btn-full" data-i18n="p1_cta">Choose template</a>
+          <a href="#contact" class="btn btn-plan btn-full" data-plan="Ready Template ($45)" data-i18n="p1_cta">Choose template</a>
         </article>
 
-        <article class="bento-card pricing-card featured">
+        <!-- TIER 2 -->
+        <article class="bento-card pricing-card interactive-card">
           <div class="badge-top" data-i18n="p2_badge">Most popular</div>
           <div class="pricing-header">
             <h3 data-i18n="p2_title">Turnkey Website</h3>
-            <p class="price" data-i18n="p2_price">from $130 <span>/ 5 000 грн</span></p>
+            <p class="price" data-i18n="p2_price">from $160 <span>/ 6 500 грн</span></p>
           </div>
           <ul class="feature-list">
-            <li data-i18n="p2_f1">Brand colors, typography &amp; layout adaptation</li>
-            <li data-i18n="p2_f2">Populated with your copy, photos &amp; pricing</li>
-            <li data-i18n="p2_f3">Lead forms connected to Email or Telegram</li>
-            <li data-i18n="p2_f4">Domain, SSL &amp; Cloudflare Pages deployment</li>
-            <li data-i18n="p2_f5">Search &amp; AI-answer structure ready</li>
+            <li data-i18n="p2_f1">Brand colors, fonts &amp; layout setup</li>
+            <li data-i18n="p2_f2">Your texts, photos &amp; price list</li>
+            <li data-i18n="p2_f3">Forms connected to Email / Telegram</li>
+            <li data-i18n="p2_f4">Domain, SSL &amp; Cloudflare deploy</li>
+            <li data-i18n="p2_f5">Search &amp; AI-answer structure</li>
           </ul>
-          <a href="#contact" class="btn btn-primary btn-full" data-i18n="p2_cta">Order turnkey</a>
+          <a href="#contact" class="btn btn-plan btn-full" data-plan="Turnkey Website ($160)" data-i18n="p2_cta">Order turnkey</a>
+        </article>
+
+        <!-- TIER 3 -->
+        <article class="bento-card pricing-card interactive-card">
+          <div class="pricing-header">
+            <h3 data-i18n="p3_title">Business Pro (UA/PL/EN)</h3>
+            <p class="price" data-i18n="p3_price">from $290 <span>/ 12 000 грн</span></p>
+          </div>
+          <ul class="feature-list">
+            <li data-i18n="p3_f1">Everything in Turnkey + up to 3 langs</li>
+            <li data-i18n="p3_f2">Cost calculator or booking slots</li>
+            <li data-i18n="p3_f3">Extended local SEO &amp; Schema.org</li>
+            <li data-i18n="p3_f4">30 days free support &amp; edits</li>
+          </ul>
+          <a href="#contact" class="btn btn-plan btn-full" data-plan="Business Pro ($290)" data-i18n="p3_cta">Order Business Pro</a>
         </article>
       </div>
     </section>
@@ -224,19 +381,19 @@
     <section id="faq" class="section container">
       <h2 data-i18n="faq_title">Frequently asked questions</h2>
       <div class="faq-list">
-        <details class="faq-item" open>
+        <details class="faq-item interactive-card" open>
           <summary data-i18n="faq1_q">How fast can a turnkey business card website be launched?</summary>
           <p data-i18n="faq1_a">Using proven architecture and modular templates, launch typically takes 2 to 4 business days after receiving your copy, photos, and contacts.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item interactive-card">
           <summary data-i18n="faq2_q">Do I have to pay monthly fees for hosting or a builder?</summary>
           <p data-i18n="faq2_a">No. Sites are built with clean static code and deployed on Cloudflare Pages with free SSL and global CDN. You only renew your custom domain once a year.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item interactive-card">
           <summary data-i18n="faq3_q">How will client inquiries reach me?</summary>
           <p data-i18n="faq3_a">We connect a fast contact form with instant delivery to your email or Telegram, plus direct messenger buttons or booking links.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item interactive-card">
           <summary data-i18n="faq4_q">Why is this better than a standard drag-and-drop builder?</summary>
           <p data-i18n="faq4_a">It loads noticeably faster, avoids bloated code, ranks cleaner in search and AI answers, and keeps you free from recurring builder lock-in.</p>
         </details>
@@ -250,14 +407,12 @@
           <h2 data-i18n="contact_title">Ready to launch your site?</h2>
           <p data-i18n="contact_desc">Share a few lines about your business or which template caught your eye — I will recommend the best option and exact estimate.</p>
           <div class="direct-contacts">
-            <!-- REPLACE WITH YOUR TELEGRAM & EMAIL -->
-            <a href="https://t.me/@Faust183" target="_blank" rel="noopener" class="contact-pill" data-i18n="btn_tg">Message on Telegram</a>
-            <button type="button" class="contact-pill" id="copyEmailBtn" data-email="hello@yourdomain.com" data-i18n="btn_copy_email">Copy Email</button>
+            <a href="https://t.me/Faust183" target="_blank" rel="noopener" class="contact-pill" data-i18n="btn_tg">Message on Telegram</a>
+            <button type="button" class="contact-pill" id="copyEmailBtn" data-email="kn.informanion@gmail.com" data-i18n="btn_copy_email">Copy Email</button>
           </div>
         </div>
 
         <form class="contact-form" id="leadForm" action="https://api.web3forms.com/submit" method="POST">
-          <!-- REPLACE WITH YOUR WEB3FORMS ACCESS KEY -->
           <input type="hidden" name="access_key" value="04c40f88-df5e-4d4c-88ae-9ac33f4743bd">
           <input type="hidden" name="subject" value="New inquiry from RUSLAN.DEV portfolio">
           <input type="checkbox" name="botcheck" style="display:none;">
