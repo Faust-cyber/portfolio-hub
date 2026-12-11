@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <script src="../../assets/demo-i18n.js" defer></script>
   <script>
     (function() {
       const t = localStorage.getItem('preferred_theme') || 'dark';
@@ -80,6 +79,7 @@
     .ba-after { background: linear-gradient(135deg, #451a03, #0f172a); border-color: var(--accent); }
     @media (max-width: 860px) { .hero, .config-layout, .ba-card { grid-template-columns: 1fr; } }
   </style>
+  <script src="../../assets/demo-i18n.js" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -264,7 +264,9 @@
     const f = document.getElementById('demoForm'), st = document.getElementById('status');
     f.addEventListener('submit', e => {
       e.preventDefault();
-      document.getElementById('status').textContent = '✓ Надіслано! (демо-режим)';
+      st.setAttribute('data-di18n', 'ac_sent');
+      const activeLangBtn = document.querySelector('.demo-lang-btn.active');
+      if (activeLangBtn) activeLangBtn.click();
       f.reset();
     });
   </script>

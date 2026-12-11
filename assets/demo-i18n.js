@@ -228,7 +228,8 @@
       ac_before_lbl: "BEFORE",
       ac_before_txt: "Dull clearcoat, brush marks & micro-scratches",
       ac_after_lbl: "AFTER • 9H",
-      ac_after_txt: "Mirror color depth & hydrophobic effect"
+      ac_after_txt: "Mirror color depth & hydrophobic effect",
+      ac_sent: "✓ Sent! (Demo mode)"
     },
 
     uk: {
@@ -459,7 +460,8 @@
       ac_before_lbl: "BEFORE",
       ac_before_txt: "Матовий лак, сліди щіток та мікроподряпини",
       ac_after_lbl: "AFTER • 9H",
-      ac_after_txt: "Дзеркальна глибина кольору та гідрофобний ефект"
+      ac_after_txt: "Дзеркальна глибина кольору та гідрофобний ефект",
+      ac_sent: "✓ Надіслано! (демо-режим)"
     },
 
     pl: {
@@ -690,7 +692,8 @@
       ac_before_lbl: "BEFORE",
       ac_before_txt: "Matowy lakier, ślady szczotek i mikrorysy",
       ac_after_lbl: "AFTER • 9H",
-      ac_after_txt: "Lustrzana głębia koloru i efekt hydrofobowy"
+      ac_after_txt: "Lustrzana głębia koloru i efekt hydrofobowy",
+      ac_sent: "✓ Wysłano! (tryb demo)"
     }
   };
 
