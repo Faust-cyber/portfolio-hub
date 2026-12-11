@@ -296,10 +296,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Перемикач мов
+  const langBtns = document.querySelectorAll('.lang-btn');
   const savedLang = localStorage.getItem('preferred_lang')
-  || (navigator.language.startsWith('uk') ? 'uk'
-  : navigator.language.startsWith('pl') ? 'pl' : 'en');
-
+    || (navigator.language.startsWith('uk') ? 'uk'
+    : navigator.language.startsWith('pl') ? 'pl' : 'en');
   function applyLanguage(lang) {
     const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
     document.documentElement.lang = lang;
