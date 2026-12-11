@@ -17,3 +17,9 @@ Disallow: /demos/
 User-agent: ClaudeBot
 Allow: /
 Disallow: /demos/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /demos/
+
+Sitemap: https://ruslan-dev.is-a.dev/sitemap.xml
