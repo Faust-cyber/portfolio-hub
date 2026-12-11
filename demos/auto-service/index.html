@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="../../assets/demo-i18n.js" defer></script>
   <script>
     (function() {
       const t = localStorage.getItem('preferred_theme') || 'dark';
@@ -83,45 +84,45 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a href="../../index.html" class="back" data-i18n="back">← Назад до портфоліо</a>
+      <a href="../../index.html" class="back" data-di18n="ac_back">← Назад до портфоліо</a>
       <div class="brand">AUTO<span>CARE</span> PRO</div>
       <div class="controls">
         <button type="button" class="pill-btn" id="themeBtn">🌓</button>
-        <button type="button" class="pill-btn lang" data-lang="uk">UA</button>
-        <button type="button" class="pill-btn lang" data-lang="en">EN</button>
-        <button type="button" class="pill-btn lang" data-lang="pl">PL</button>
+        <button type="button" class="pill-btn demo-lang-btn" data-lang="uk">UA</button>
+        <button type="button" class="pill-btn demo-lang-btn" data-lang="en">EN</button>
+        <button type="button" class="pill-btn demo-lang-btn" data-lang="pl">PL</button>
       </div>
     </header>
 
     <section class="hero">
       <div>
-        <span class="tag" data-i18n="badge">Гарантія на роботи 12 міс • Без черг</span>
-        <h1 data-i18n="title">Чесний автосервіс та студія детейлінгу</h1>
-        <p class="sub" data-i18n="sub">Розрахуйте вартість ТО чи захисту кузова під ваш клас авто за 30 секунд та забронюйте зручний бокс.</p>
+        <span class="tag" data-di18n="ac_badge">Гарантія на роботи 12 міс • Без черг</span>
+        <h1 data-di18n="ac_title">Чесний автосервіс та студія детейлінгу</h1>
+        <p class="sub" data-di18n="ac_sub">Розрахуйте вартість ТО чи захисту кузова під ваш клас авто за 30 секунд та забронюйте зручний бокс.</p>
       </div>
       <div class="stats-box">
-        <div class="stat-item"><strong>1 400+</strong><span data-i18n="st1">Авто обслужено за рік</span></div>
-        <div class="stat-item"><strong>4.9 ★</strong><span data-i18n="st2">Рейтинг на Google Maps</span></div>
-        <div class="stat-item"><strong>Фото-звіт</strong><span data-i18n="st3">Кожного етапу в Telegram</span></div>
-        <div class="stat-item"><strong>0 грн</strong><span data-i18n="st4">Огляд ходової при ТО</span></div>
+        <div class="stat-item"><strong data-di18n="ac_st1_num">1 400+</strong><span data-di18n="ac_st1">Авто обслужено за рік</span></div>
+        <div class="stat-item"><strong data-di18n="ac_st2_num">4.9 ★</strong><span data-di18n="ac_st2">Рейтинг на Google Maps</span></div>
+        <div class="stat-item"><strong data-di18n="ac_st3_num">Фото-звіт</strong><span data-di18n="ac_st3">Кожного етапу в Telegram</span></div>
+        <div class="stat-item"><strong data-di18n="ac_st4_num">0 грн</strong><span data-di18n="ac_st4">Огляд ходової при ТО</span></div>
       </div>
     </section>
 
     <section class="config-layout">
       <div class="card">
-        <h2 data-i18n="cfg_title">1. Оберіть клас авто та послуги</h2>
+        <h2 data-di18n="ac_cfg_title">1. Оберіть клас авто та послуги</h2>
         <div class="car-classes">
           <button type="button" class="class-btn active" data-mult="1">
-            <strong data-i18n="c1">Седан / Хетчбек</strong>
-            <small>Базовий тариф ×1.0</small>
+            <strong data-di18n="ac_c1">Седан / Хетчбек</strong>
+            <small data-di18n="ac_c1_mult">Базовий тариф ×1.0</small>
           </button>
           <button type="button" class="class-btn" data-mult="1.2">
-            <strong data-i18n="c2">Кросовер / SUV</strong>
-            <small>Тариф ×1.2</small>
+            <strong data-di18n="ac_c2">Кросовер / SUV</strong>
+            <small data-di18n="ac_c2_mult">Тариф ×1.2</small>
           </button>
           <button type="button" class="class-btn" data-mult="1.4">
-            <strong data-i18n="c3">Мікроавтобус / 4×4</strong>
-            <small>Тариф ×1.4</small>
+            <strong data-di18n="ac_c3">Мікроавтобус / 4×4</strong>
+            <small data-di18n="ac_c3_mult">Тариф ×1.4</small>
           </button>
         </div>
 
@@ -130,8 +131,8 @@
             <span class="srv-left">
               <input type="checkbox" checked data-base="45" data-hours="1.5" data-name="Комп'ютерна діагностика + ТО">
               <span>
-                <span class="srv-title" data-i18n="s1">Комп'ютерна діагностика + заміна оливи</span>
-                <span class="srv-time">~ 1.5 год</span>
+                <span class="srv-title" data-di18n="ac_s1">Комп'ютерна діагностика + заміна оливи</span>
+                <span class="srv-time" data-di18n="ac_s1_time">~ 1.5 год</span>
               </span>
             </span>
             <span class="srv-price" data-price-label>$45</span>
@@ -141,8 +142,8 @@
             <span class="srv-left">
               <input type="checkbox" data-base="65" data-hours="3" data-name="Глибока хімчистка салону">
               <span>
-                <span class="srv-title" data-i18n="s2">Глибока хімчистка салону з озонуванням</span>
-                <span class="srv-time">~ 3 год</span>
+                <span class="srv-title" data-di18n="ac_s2">Глибока хімчистка салону з озонуванням</span>
+                <span class="srv-time" data-di18n="ac_s2_time">~ 3 год</span>
               </span>
             </span>
             <span class="srv-price" data-price-label>$65</span>
@@ -152,8 +153,8 @@
             <span class="srv-left">
               <input type="checkbox" data-base="140" data-hours="5" data-name="Відновлювальне полірування + Кераміка">
               <span>
-                <span class="srv-title" data-i18n="s3">Відновлювальне полірування + Кераміка 9H</span>
-                <span class="srv-time">~ 5 год</span>
+                <span class="srv-title" data-di18n="ac_s3">Відновлювальне полірування + Кераміка 9H</span>
+                <span class="srv-time" data-di18n="ac_s3_time">~ 5 год</span>
               </span>
             </span>
             <span class="srv-price" data-price-label>$140</span>
@@ -163,8 +164,8 @@
             <span class="srv-left">
               <input type="checkbox" data-base="35" data-hours="1" data-name="Антидощ + захист фар">
               <span>
-                <span class="srv-title" data-i18n="s4">Покриття «Антидощ» + полірування фар</span>
-                <span class="srv-time">~ 1 год</span>
+                <span class="srv-title" data-di18n="ac_s4">Покриття «Антидощ» + полірування фар</span>
+                <span class="srv-time" data-di18n="ac_s4_time">~ 1 год</span>
               </span>
             </span>
             <span class="srv-price" data-price-label>$35</span>
@@ -173,22 +174,22 @@
       </div>
 
       <div class="card summary-card">
-        <h3 data-i18n="sum_title">2. Ваш розрахунок</h3>
-        <p id="selectedSummary" style="font-size:0.86rem;color:var(--muted);">Комп'ютерна діагностика + ТО</p>
+        <h3 data-di18n="ac_sum_title">2. Ваш розрахунок</h3>
+        <p id="selectedSummary" style="font-size:0.86rem;color:var(--muted);" data-di18n="ac_summary_def">Комп'ютерна діагностика + ТО</p>
         <div class="total-row">
           <div>
-            <span style="font-size:0.82rem;color:var(--muted);" data-i18n="est_time">Час у боксі:</span>
-            <strong id="totalHours" style="display:block;">1.5 год</strong>
+            <span style="font-size:0.82rem;color:var(--muted);" data-di18n="ac_est_time">Час у боксі:</span>
+            <strong id="totalHours" style="display:block;" data-di18n="ac_hours_def">1.5 год</strong>
           </div>
           <div class="total-val" id="totalPrice">$45</div>
         </div>
 
         <form id="demoForm">
           <input type="hidden" id="orderDetails" name="order_details">
-          <input type="text" name="name" placeholder="Ваше ім'я / Name" required>
-          <input type="text" name="contact" placeholder="Телефон або Telegram (@user)" required>
-          <input type="text" name="car_model" placeholder="Марка та модель авто (напр. BMW X5)">
-          <button type="submit" class="btn" data-i18n="book_btn">Забронювати бокс</button>
+          <input type="text" name="name" placeholder="Ваше ім'я / Name" data-di18n-ph="ac_ph_name" required>
+          <input type="text" name="contact" placeholder="Телефон або Telegram (@user)" data-di18n-ph="ac_ph_contact" required>
+          <input type="text" name="car_model" placeholder="Марка та модель авто (напр. BMW X5)" data-di18n-ph="ac_ph_car">
+          <button type="submit" class="btn" data-di18n="ac_book_btn">Забронювати бокс</button>
           <p id="status" style="color:var(--accent);font-size:0.88rem;"></p>
         </form>
       </div>
@@ -196,73 +197,24 @@
 
     <section class="card ba-card">
       <div>
-        <span class="tag" data-i18n="ba_tag">Результат полірування</span>
-        <h2 data-i18n="ba_title">Прибираємо до 95% подряпин і павутиння</h2>
-        <p class="sub" style="margin-top:8px;" data-i18n="ba_desc">Працюємо професійними пастами Koch Chemie та захищаємо кузов керамікою з гарантією блиску.</p>
+        <span class="tag" data-di18n="ac_ba_tag">Результат полірування</span>
+        <h2 data-di18n="ac_ba_title">Прибираємо до 95% подряпин і павутиння</h2>
+        <p class="sub" style="margin-top:8px;" data-di18n="ac_ba_desc">Працюємо професійними пастами Koch Chemie та захищаємо кузов керамікою з гарантією блиску.</p>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div class="ba-visual ba-before">
-          <span style="font-size:0.75rem;color:#a1a1aa;font-weight:700;">BEFORE</span>
-          <p style="font-size:0.84rem;color:#d4d4d8;" data-i18n="before_txt">Матовий лак, сліди щіток та мікроподряпини</p>
+          <span style="font-size:0.75rem;color:#a1a1aa;font-weight:700;" data-di18n="ac_before_lbl">BEFORE</span>
+          <p style="font-size:0.84rem;color:#d4d4d8;" data-di18n="ac_before_txt">Матовий лак, сліди щіток та мікроподряпини</p>
         </div>
         <div class="ba-visual ba-after">
-          <span style="font-size:0.75rem;color:var(--accent);font-weight:700;">AFTER • 9H</span>
-          <p style="font-size:0.84rem;" data-i18n="after_txt">Дзеркальна глибина кольору та гідрофобний ефект</p>
+          <span style="font-size:0.75rem;color:var(--accent);font-weight:700;" data-di18n="ac_after_lbl">AFTER • 9H</span>
+          <p style="font-size:0.84rem;" data-di18n="ac_after_txt">Дзеркальна глибина кольору та гідрофобний ефект</p>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    const I18N = {
-      uk: {
-        back: "← Назад до портфоліо", badge: "Гарантія на роботи 12 міс • Без черг",
-        title: "Чесний автосервіс та студія детейлінгу", sub: "Розрахуйте вартість ТО чи захисту кузова під ваш клас авто за 30 секунд та забронюйте зручний бокс.",
-        st1: "Авто обслужено за рік", st2: "Рейтинг на Google Maps", st3: "Кожного етапу в Telegram", st4: "Огляд ходової при ТО",
-        cfg_title: "1. Оберіть клас авто та послуги", c1: "Седан / Хетчбек", c2: "Кросовер / SUV", c3: "Мікроавтобус / 4×4",
-        s1: "Комп'ютерна діагностика + заміна оливи", s2: "Глибока хімчистка салону з озонуванням",
-        s3: "Відновлювальне полірування + Кераміка 9H", s4: "Покриття «Антидощ» + полірування фар",
-        sum_title: "2. Ваш розрахунок", est_time: "Час у боксі:", book_btn: "Забронювати бокс",
-        ba_tag: "Результат полірування", ba_title: "Прибираємо до 95% подряпин і павутиння",
-        ba_desc: "Працюємо професійними пастами Koch Chemie та захищаємо кузов керамікою з гарантією блиску.",
-        before_txt: "Матовий лак, сліди щіток та мікроподряпини", after_txt: "Дзеркальна глибина кольору та гідрофобний ефект"
-      },
-      en: {
-        back: "← Back to portfolio", badge: "12-month warranty • Zero waiting",
-        title: "Transparent Auto Service & Detailing Studio", sub: "Calculate maintenance or detailing cost for your vehicle class in 30 seconds and reserve a bay.",
-        st1: "Cars serviced yearly", st2: "Google Maps rating", st3: "Photo report in Telegram", st4: "Suspension check with oil service",
-        cfg_title: "1. Select car class & services", c1: "Sedan / Hatchback", c2: "Crossover / SUV", c3: "Van / 4×4",
-        s1: "Computer diagnostics + oil & filter service", s2: "Deep interior detailing + ozone treatment",
-        s3: "Paint correction polish + 9H Ceramic", s4: "Rain-repellent glass + headlight polish",
-        sum_title: "2. Your estimate", est_time: "Bay time:", book_btn: "Reserve service bay",
-        ba_tag: "Detailing result", ba_title: "Up to 95% swirl & scratch removal",
-        ba_desc: "We use Koch Chemie compounds and seal paintwork with certified ceramic protection.",
-        before_txt: "Dull clearcoat, wash swirls & micro-scratches", after_txt: "Mirror gloss depth & hydrophobic water beading"
-      },
-      pl: {
-        back: "← Powrót do portfolio", badge: "12 mies. gwarancji • Bez kolejek",
-        title: "Uczciwy serwis samochodowy i studio detailingu", sub: "Oblicz koszt serwisu lub detailingu dla swojej klasy auta w 30 sekund i zarezerwuj stanowisko.",
-        st1: "Aut obsłużonych rocznie", st2: "Ocena w Google Maps", st3: "Raport foto na Telegram", st4: "Przegląd zawieszenia przy serwisie",
-        cfg_title: "1. Wybierz klasę auta i usługi", c1: "Sedan / Hatchback", c2: "Crossover / SUV", c3: "Bus / 4×4",
-        s1: "Diagnostyka komputerowa + wymiana oleju", s2: "Pranie i detailing wnętrza + ozonowanie",
-        s3: "Korekta lakieru + Powłoka Ceramiczna 9H", s4: "Niewidzialna wycieraczka + polerowanie lamp",
-        sum_title: "2. Twoja wycena", est_time: "Czas na stanowisku:", book_btn: "Zarezerwuj termin",
-        ba_tag: "Efekt korekty lakieru", ba_title: "Usuwamy do 95% rys i zmatowień",
-        ba_desc: "Pracujemy na pastach Koch Chemie i zabezpieczamy lakier certyfikowaną ceramiką.",
-        before_txt: "Zmatowiony lakier i mikrorysy po myjni", after_txt: "Lustrzana głębia koloru i hydrofobowość"
-      }
-    };
-
-    const savedLang = localStorage.getItem('preferred_lang') || 'uk';
-    function setLang(l) {
-      const d = I18N[l] || I18N.uk;
-      localStorage.setItem('preferred_lang', l);
-      document.querySelectorAll('.lang').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
-      document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
-    }
-    document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-    setLang(savedLang);
-
     document.getElementById('themeBtn').addEventListener('click', () => {
       const next = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
