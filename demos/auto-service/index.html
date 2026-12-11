@@ -183,9 +183,7 @@
           <div class="total-val" id="totalPrice">$45</div>
         </div>
 
-        <form id="demoForm" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="04c40f88-df5e-4d4c-88ae-9ac33f4743bd">
-          <input type="hidden" name="subject" value="Demo Lead: AutoCare Configurator">
+        <form id="demoForm">
           <input type="hidden" id="orderDetails" name="order_details">
           <input type="text" name="name" placeholder="Ваше ім'я / Name" required>
           <input type="text" name="contact" placeholder="Телефон або Telegram (@user)" required>
@@ -312,14 +310,10 @@
     recalc();
 
     const f = document.getElementById('demoForm'), st = document.getElementById('status');
-    f.addEventListener('submit', async e => {
-      e.preventDefault(); st.textContent = '...';
-      try {
-        const r = await fetch(f.action, { method: 'POST', body: new FormData(f) });
-        const j = await r.json();
-        st.textContent = j.success ? '✓ Заявку прийнято!' : 'Error';
-        if (j.success) { f.reset(); recalc(); }
-      } catch { st.textContent = 'Network error'; }
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('status').textContent = '✓ Надіслано! (демо-режим)';
+      f.reset();
     });
   </script>
 </body>
