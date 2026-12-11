@@ -583,7 +583,9 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const saved = localStorage.getItem("preferred_lang") || "en";
+    const saved = localStorage.getItem("preferred_lang")
+  || (navigator.language.startsWith("uk") ? "uk"
+  : navigator.language.startsWith("pl") ? "pl" : "en");
     document.querySelectorAll(".demo-lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyDemoLang(btn.dataset.lang));
     });

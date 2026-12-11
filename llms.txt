@@ -3,8 +3,14 @@
 > Створення сучасних сайтів-візиток, лендінгів для малого бізнесу, будівельних компаній, локальних сервісів та персональних брендів. Запуск від 2 днів без щомісячної оплати за хостинг.
 
 ## Основні послуги
-- **Готові шаблони сайтів-візиток (від 1 200 грн / $30):** чистий оптимізований код (HTML5, CSS3, Vanilla JS) з адаптивним дизайном, SEO та Schema.org.
-- **Сайт-візитка під ключ (від 5 000 грн / $130):** адаптація дизайну під бренд клієнта, наповнення контентом, підключення форм заявок у Telegram/Email, налаштування домену та деплой на Cloudflare Pages.
+- **Готовий шаблон (від $45 / 1 900 грн / 180 zł):** чистий оптимізований код (HTML5, CSS3, Vanilla JS) з адаптивним дизайном, базовим SEO, Schema.org та інструкцією із запуску.
+- **Сайт «Під ключ» (від $160 / 6 500 грн / 650 zł):** адаптація дизайну під бренд клієнта, наповнення контентом, підключення форм заявок у Telegram/Email, налаштування домену, SSL та деплой на Cloudflare Pages.
+- **Бізнес Про (від $290 / 12 000 грн / 1 200 zł):** усе з пакета «Під ключ» + до 3 мов (UA/PL/EN), калькулятор вартості або слоти запису, розширене локальне SEO та 30 днів безкоштовної підтримки.
+
+## Core Services
+- **Ready Template (from $45 / 1 900 грн / 180 zł):** clean optimized source files (HTML5, CSS3, Vanilla JS) with responsive layout, base SEO, Schema.org JSON-LD, and a step-by-step launch guide.
+- **Turnkey Website (from $160 / 6 500 грн / 650 zł):** brand colors, fonts, and layout setup, your texts and price list, forms connected to Email/Telegram, domain, SSL, and Cloudflare Pages deployment.
+- **Business Pro (from $290 / 12 000 грн / 1 200 zł):** everything in Turnkey + up to 3 languages (UA/PL/EN), cost calculator or booking slots, extended local SEO, and 30 days of free support.
 
 ## Спеціалізація за нішами
 - Будівництво будинків, котеджів та нерухомість
