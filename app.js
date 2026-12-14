@@ -309,7 +309,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Перемикач мов
   const langBtns = document.querySelectorAll('.lang-btn');
-  const savedLang = localStorage.getItem('preferred_lang')
+  const fixedLang = document.documentElement.getAttribute('data-fixed-lang');
+  const savedLang = fixedLang
+    || localStorage.getItem('preferred_lang')
     || (navigator.language.startsWith('uk') ? 'uk'
     : navigator.language.startsWith('pl') ? 'pl' : 'en');
   function applyLanguage(lang) {

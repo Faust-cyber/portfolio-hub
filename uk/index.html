@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html data-fixed-lang="uk" data-theme="dark" lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ruslan — Fast Business Card Websites &amp; Ready Templates</title>
+<meta content="Modern business card websites, conversion landing pages, and ready-to-use templates with fast loading, SEO/GEO structure, and instant lead capture." name="description"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
+<link href="https://ruslan-dev.is-a.dev/uk/" rel="canonical"/>
+  <link href="https://ruslan-dev.is-a.dev/" hreflang="en" rel="alternate"/>
+  <link href="https://ruslan-dev.is-a.dev/uk/" hreflang="uk" rel="alternate"/>
+  <link href="https://ruslan-dev.is-a.dev/pl/" hreflang="pl" rel="alternate"/>
+  <link href="https://ruslan-dev.is-a.dev/" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="Ruslan — Business Card Websites &amp; Ready Templates" property="og:title"/>
+<meta content="Fast websites for local services, construction, and creators. Zero monthly hosting lock-in." property="og:description"/>
+<meta content="https://ruslan-dev.is-a.dev/uk/" property="og:url"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css" rel="stylesheet"/>
+<script>
+    // Застосовуємо збережену тему миттєво, щоб не було миготіння
+    (function() {
+      const savedTheme = localStorage.getItem('preferred_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "RUSLAN.DEV — Business Card Websites & Templates",
+        "description": "Creation of fast business card websites, service landing pages, and ready web templates with turnkey customization.",
+        "url": "https://yourdomain.com/",
+        "priceRange": "$$",
+        "areaServed": ["UA", "PL", "EU"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How fast can a turnkey business card website be launched?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Using proven architecture and modular templates, launch typically takes 2 to 4 business days after receiving your copy, photos, and contacts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to pay monthly fees for hosting or a builder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Sites are built with clean static code and deployed on Cloudflare Pages with free SSL and global CDN. You only renew your custom domain once a year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How will client inquiries reach me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We connect a fast contact form with instant delivery to your email or Telegram, plus direct messenger buttons or booking links."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is this better than a standard drag-and-drop builder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It loads noticeably faster, avoids bloated code, ranks cleaner in search and AI answers, and keeps you free from recurring builder lock-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who owns the domain and hosting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your domain is registered to you from day one and is not held by the developer, while hosting uses your free GitHub Pages or Cloudflare Pages account where the developer works via temporary access and hands everything over after launch. There is no monthly hosting fee — you only pay for annual domain renewal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do payment and revisions work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Payment is 50% upfront before work starts and 50% once the site is ready, prior to launch. The Turnkey option includes 2 rounds of revisions, and additional revisions are discussed separately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a class="logo" href="#">RUSLAN<span class="accent">.DEV</span></a>
+<nav aria-label="Primary navigation" class="nav-links">
+<a data-i18n="nav_demos" href="#demos">Демо-візитки</a>
+<a data-i18n="nav_formats" href="#formats">Формати та ціни</a>
+<a data-i18n="nav_faq" href="#faq">FAQ</a>
+</nav>
+<div class="header-controls">
+<button aria-label="Toggle color theme" class="theme-toggle" id="themeToggle" title="Switch theme" type="button">
+<span class="theme-icon icon-moon">🌙</span>
+<span class="theme-icon icon-sun">☀️</span>
+</button>
+<div aria-label="Language switcher" class="lang-switcher" role="group">
+<button class="lang-btn" data-lang="uk" type="button">UA</button>
+<button class="lang-btn active" data-lang="en" type="button">EN</button>
+<button class="lang-btn" data-lang="pl" type="button">PL</button>
+</div>
+<a class="btn btn-sm btn-primary" data-i18n="nav_cta" href="#contact">Замовити сайт</a>
+</div>
+</div>
+</header>
+<main>
+<!-- HERO SECTION -->
+<section class="hero container">
+<div class="badge" data-i18n="hero_badge">Відкритий до проєктів • Запуск від 2 днів</div>
+<h1 data-i18n="hero_title">Сайти-візитки, які <span class="gradient-text">приводять клієнтів</span>, а не просто висять у мережі</h1>
+<p class="hero-sub" data-i18n="hero_sub">Створюю швидкі сайти для локального бізнесу, будівництва та експертів. Без важких конструкторів, миттєве завантаження, структура під Google та ШІ-пошук і робочі форми заявок.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" data-i18n="hero_btn_demos" href="#demos">Дивитись живі демо</a>
+<a class="btn btn-secondary" data-i18n="hero_btn_talk" href="#contact">Обговорити проєкт</a>
+</div>
+<div class="bento-stats">
+<article class="bento-card interactive-card">
+<span class="stat-num">&lt; 1.0s</span>
+<h3 data-i18n="stat1_title">Миттєве завантаження</h3>
+<p data-i18n="stat1_desc">Чистий легкий код без зайвих скриптів для сильних Core Web Vitals та конверсії зі смартфона.</p>
+</article>
+<article class="bento-card interactive-card">
+<span class="stat-num">$0/mo</span>
+<h3 data-i18n="stat2_title">Хостинг і SSL</h3>
+<p data-i18n="stat2_desc">Деплой на глобальний CDN Cloudflare Pages — ви оплачуєте лише власний домен раз на рік.</p>
+</article>
+<article class="bento-card interactive-card">
+<span class="stat-num">SEO + GEO</span>
+<h3 data-i18n="stat3_title">Видимість у пошуку та ШІ</h3>
+<p data-i18n="stat3_desc">Розмітка Schema.org і чітка структура відповідей для пошуковиків та нейромереж.</p>
+</article>
+</div>
+</section>
+<!-- DEMOS PORTFOLIO SECTION (6 COMPACT CARDS) -->
+<section class="section container" id="demos">
+<div class="section-head">
+<div>
+<h2 data-i18n="demos_title">Готові шаблони та демо</h2>
+<p class="section-desc" data-i18n="demos_desc">Купуйте чисті вихідні файли або замовте адаптацію під ваш бізнес.</p>
+</div>
+<div aria-label="Filter by niche" class="filter-bar" role="group">
+<button class="filter-btn active" data-filter="all" data-i18n="filter_all" type="button">Усі (6)</button>
+<button class="filter-btn" data-filter="construction" data-i18n="filter_build" type="button">Будівництво та ремонт</button>
+<button class="filter-btn" data-filter="services" data-i18n="filter_services" type="button">Послуги та авто</button>
+<button class="filter-btn" data-filter="personal" data-i18n="filter_bio" type="button">Link-in-Bio</button>
+</div>
+</div>
+<div class="demos-grid" id="demosGrid">
+<!-- DEMO 1: Construction -->
+<article class="demo-card interactive-card" data-category="construction">
+<div class="demo-thumb thumb-build">
+<div class="thumb-top">
+<span class="demo-tag" data-i18n="d1_tag">Будівництво</span>
+<span class="demo-status" data-i18n="demo_live">Живе демо</span>
+</div>
+<div aria-hidden="true" class="mock-ui mock-build">
+<div class="mock-house">
+<svg fill="none" viewbox="0 0 120 74">
+<path d="M12 36L60 8L108 36" stroke="#38bdf8" stroke-linecap="round" stroke-width="3"></path>
+<rect fill="rgba(56,189,248,0.12)" height="34" rx="4" stroke="#38bdf8" stroke-width="2" width="72" x="24" y="34"></rect>
+<rect fill="#38bdf8" fill-opacity="0.35" height="14" rx="2" width="18" x="34" y="42"></rect>
+<rect fill="#0ea5e9" fill-opacity="0.5" height="26" rx="2" width="20" x="64" y="42"></rect>
+</svg>
+</div>
+<div class="mock-specs">
+<span class="mock-pill">145 m² • A+</span>
+<span class="mock-bar w-80"></span>
+<span class="mock-cta-chip">Calc: $84k</span>
+</div>
+</div>
+</div>
+<div class="demo-body">
+<h3 data-i18n="d1_title">ArchBuild — Будівництво будинків і котеджів</h3>
+<p data-i18n="d1_desc">Проєкти будинків із площею та цінами, етапи робіт, калькулятор кошторису та форма заявки.</p>
+<div class="demo-actions">
+<a class="btn btn-sm btn-primary" data-i18n="btn_view_demo" href="../demos/house-build/index.html">Дивитись демо</a>
+<span class="price-tag" data-i18n="d1_price">Шаблон від 1 900 грн</span>
+</div>
+</div>
+</article>
+<!-- DEMO 2: Bento Bio -->
+<article class="demo-card interactive-card" data-category="personal">
+<div class="demo-thumb thumb-bento">
+<div class="thumb-top">
+<span class="demo-tag" data-i18n="d2_tag">Експерт / Bio</span>
+<span class="demo-status" data-i18n="demo_live">Живе демо</span>
+</div>
+<div aria-hidden="true" class="mock-ui mock-bento">
+<div class="bento-tile main-tile">
+<span class="mock-avatar"></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+<span class="mock-bar w-70"></span>
+<span class="mock-bar w-50"></span>
+</div>
+</div>
+<div class="bento-tile"><span>TG</span></div>
+<div class="bento-tile accent-tile"><span>YT</span></div>
+</div>
+</div>
+<div class="demo-body">
+<h3 data-i18n="d2_title">CreatorCard — Персональна Bento-візитка</h3>
+<p data-i18n="d2_desc">Плитки посилань, вибір пакетів послуг, копіювання контакту в один клік та швидкий запит.</p>
+<div class="demo-actions">
+<a class="btn btn-sm btn-primary" data-i18n="btn_view_demo" href="../demos/link-bento/index.html">Дивитись демо</a>
+<span class="price-tag" data-i18n="d2_price">Шаблон від 1 900 грн</span>
+</div>
+</div>
+</article>
+<!-- DEMO 3: Local Service -->
+<article class="demo-card interactive-card" data-category="services">
+<div class="demo-thumb thumb-service">
+<div class="thumb-top">
+<span class="demo-tag" data-i18n="d3_tag">Локальний сервіс</span>
+<span class="demo-status" data-i18n="demo_live">Живе демо</span>
+</div>
+<div aria-hidden="true" class="mock-ui mock-service">
+<div class="mock-slot-row">
+<span class="slot">10:00</span>
+<span class="slot active">12:30</span>
+<span class="slot">15:00</span>
+</div>
+<div class="mock-service-card">
+<span class="mock-bar w-70"></span>
+<span class="mock-price-badge">150 zł / 1 500 ₴</span>
+</div>
+</div>
+</div>
+<div class="demo-body">
+<h3 data-i18n="d3_title">ServiceFlow — Візитка з онлайн-записом</h3>
+<p data-i18n="d3_desc">Чіткий прайс, картки спеціалістів, FAQ, вибір зручного часу та форма бронювання.</p>
+<div class="demo-actions">
+<a class="btn btn-sm btn-primary" data-i18n="btn_view_demo" href="../demos/local-booking/index.html">Дивитись демо</a>
+<span class="price-tag" data-i18n="d3_price">Шаблон від 1 900 грн</span>
+</div>
+</div>
+</article>
+<!-- DEMO 4: Auto Service & Detailing -->
+<article class="demo-card interactive-card" data-category="services">
+<div class="demo-thumb thumb-auto">
+<div class="thumb-top">
+<span class="demo-tag" data-i18n="d4_tag">Авто та детейлінг</span>
+<span class="demo-status" data-i18n="demo_soon">Шаблон</span>
+</div>
+<div aria-hidden="true" class="mock-ui mock-auto">
+<div class="mock-auto-row">
+<span class="auto-badge">STO / DETAILING</span>
+<span class="auto-dot"></span>
+</div>
+<div class="mock-auto-bars">
+<span class="mock-bar w-80"></span>
+<span class="mock-cta-chip chip-amber">Book Diagnostics</span>
+</div>
+</div>
+</div>
+<div class="demo-body">
+<h3 data-i18n="d4_title">AutoCare — Автосервіс та детейлінг-студія</h3>
+<p data-i18n="d4_desc">Пакети послуг за класом авто, галерея до/після, вибір робіт і швидкий запис на діагностику.</p>
+<div class="demo-actions">
+<a class="btn btn-sm btn-primary" data-i18n="btn_view_demo" href="../demos/auto-service/index.html">Дивитись демо</a>
+<span class="price-tag" data-i18n="d4_price">Шаблон від 1 900 грн</span>
+</div>
+</div>
+</article>
+<!-- DEMO 5: Interior & Renovation -->
+<article class="demo-card interactive-card" data-category="construction">
+<div class="demo-thumb thumb-interior">
+<div class="thumb-top">
+<span class="demo-tag" data-i18n="d5_tag">Інтер'єр та ремонт</span>
+<span class="demo-status" data-i18n="demo_soon">Шаблон</span>
+</div>
+<div aria-hidden="true" class="mock-ui mock-interior">
+<div class="interior-grid">
+<div class="int-box"><span>3D</span></div>
+<div class="int-lines">
+<span class="mock-pill" style="color:#f472b6;">Turnkey Repair</span>
+<span class="mock-bar w-80"></span>
+<span class="mock-bar w-60"></span>
+</div>
+</div>
+</div>
+</div>
+<div class="demo-body">
+<h3 data-i18n="d5_title">InteriorPro — Дизайн інтер'єру та ремонт</h3>
+<p data-i18n="d5_desc">Портфоліо об'єктів, розрахунок вартості за м², етапи ремонту та виклик замірника.</p>
+<div class="demo-actions">
+<a class="btn btn-sm btn-primary" data-i18n="btn_view_demo" href="../demos/interior-design/index.html">Дивитись демо</a>
+<span class="price-tag" data-i18n="d5_price">Шаблон від 1 900 грн</span>
+</div>
+</div>
+</article>
+<!-- DEMO 6: Beauty & Wellness -->
+<article class="demo-card interactive-card" data-category="services">
+<div class="demo-thumb thumb-beauty">
+<div class="thumb-top">
+<span class="demo-tag" data-i18n="d6_tag">Б'юті та краса</span>
+<span class="demo-status" data-i18n="demo_soon">Шаблон</span>
+</div>
+<div aria-hidden="true" class="mock-ui mock-beauty">
+<div class="mock-service-card">
+<span class="mock-bar w-60"></span>
+<span class="mock-price-badge" style="color:#c084fc;">-15% 1st visit</span>
+</div>
+<div class="mock-slot-row">
+<span class="slot active" style="background:#a855f7;color:#fff;">Booksy / TG</span>
+<span class="slot">Price list</span>
+</div>
+</div>
+</div>
+<div class="demo-body">
+<h3 data-i18n="d6_title">BeautyStudio — Салон краси або студія майстра</h3>
+<p data-i18n="d6_desc">Прайс процедур, портфоліо майстрів, сертифікати та швидкий запис у месенджер чи Booksy.</p>
+<div class="demo-actions">
+<a class="btn btn-sm btn-primary" data-i18n="btn_view_demo" href="../demos/beauty-studio/index.html">Дивитись демо</a>
+<span class="price-tag" data-i18n="d6_price">Шаблон від 1 900 грн</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- FORMATS & PRICING -->
+<section class="section container" id="formats">
+<h2 data-i18n="formats_title">Формати співпраці</h2>
+<p class="section-desc" data-i18n="formats_desc">Оберіть готовий шаблон, запуск «під ключ» або мультимовну версію для бізнесу.</p>
+<div class="pricing-grid">
+<!-- TIER 1 -->
+<article class="bento-card pricing-card interactive-card">
+<div class="pricing-header">
+<h3 data-i18n="p1_title">Готовий шаблон</h3>
+<p class="price" data-i18n="p1_price">від 1 900 грн <span>/ $45</span></p>
+</div>
+<ul class="feature-list">
+<li data-i18n="p1_f1">Чисті вихідні файли (HTML, CSS, JS)</li>
+<li data-i18n="p1_f2">Адаптив під смартфон і ПК</li>
+<li data-i18n="p1_f3">Базова SEO-структура та Schema.org</li>
+<li data-i18n="p1_f4">Покрокова інструкція із запуску</li>
+</ul>
+<a class="btn btn-plan btn-full" data-i18n="p1_cta" data-plan="Ready Template ($45)" href="#contact">Обрати шаблон</a>
+</article>
+<!-- TIER 2 -->
+<article class="bento-card pricing-card interactive-card">
+<div class="badge-top" data-i18n="p2_badge">Найпопулярніший</div>
+<div class="pricing-header">
+<h3 data-i18n="p2_title">Сайт «Під ключ»</h3>
+<p class="price" data-i18n="p2_price">від 6 500 грн <span>/ $160</span></p>
+</div>
+<ul class="feature-list">
+<li data-i18n="p2_f1">Кольори, шрифти й блоки під бренд</li>
+<li data-i18n="p2_f2">Ваші тексти, фото та прайс-лист</li>
+<li data-i18n="p2_f3">Заявки на Email або в Telegram</li>
+<li data-i18n="p2_f4">Домен, SSL та Cloudflare Pages</li>
+<li data-i18n="p2_f5">Структура під Google та ШІ-пошук</li>
+</ul>
+<a class="btn btn-plan btn-full" data-i18n="p2_cta" data-plan="Turnkey Website ($160)" href="#contact">Замовити під ключ</a>
+</article>
+<!-- TIER 3 -->
+<article class="bento-card pricing-card interactive-card">
+<div class="pricing-header">
+<h3 data-i18n="p3_title">Бізнес Про (UA/PL/EN)</h3>
+<p class="price" data-i18n="p3_price">від 12 000 грн <span>/ $290</span></p>
+</div>
+<ul class="feature-list">
+<li data-i18n="p3_f1">Усе з «Під ключ» + до 3 мов</li>
+<li data-i18n="p3_f2">Калькулятор ціни або слоти запису</li>
+<li data-i18n="p3_f3">Розширене локальне SEO та Schema</li>
+<li data-i18n="p3_f4">30 днів безкоштовної підтримки</li>
+</ul>
+<a class="btn btn-plan btn-full" data-i18n="p3_cta" data-plan="Business Pro ($290)" href="#contact">Замовити Бізнес Про</a>
+</article>
+</div>
+</section>
+<!-- FAQ SECTION -->
+<section class="section container" id="faq">
+<h2 data-i18n="faq_title">Часті запитання</h2>
+<div class="faq-list">
+<details class="faq-item interactive-card" open="">
+<summary data-i18n="faq1_q">Скільки часу займає запуск сайту-візитки під ключ?</summary>
+<p data-i18n="faq1_a">На базі перевіреної архітектури та готових модулів запуск займає 2–4 робочі дні після отримання ваших текстів, фото та контактів.</p>
+</details>
+<details class="faq-item interactive-card">
+<summary data-i18n="faq2_q">Чи потрібно щомісяця платити за хостинг або конструктор?</summary>
+<p data-i18n="faq2_a">Ні. Сайти зібрані на чистому коді та працюють на Cloudflare Pages із безкоштовним SSL і CDN. Ви платите лише за свій домен раз на рік.</p>
+</details>
+<details class="faq-item interactive-card">
+<summary data-i18n="faq3_q">Як до мене приходитимуть заявки клієнтів?</summary>
+<p data-i18n="faq3_a">Підключаємо швидку форму з миттєвою доставкою на пошту або в Telegram, а також прямі кнопки месенджерів чи запису.</p>
+</details>
+<details class="faq-item interactive-card">
+<summary data-i18n="faq4_q">Чим це краще за звичайний конструктор?</summary>
+<p data-i18n="faq4_a">Швидше завантажується, не тягне зайвого коду, краще сприймається пошуковиками та ШІ й не прив’язує до щомісячної оренди конструктора.</p>
+</details>
+<details class="faq-item interactive-card">
+<summary data-i18n="faq5_q">Хто володіє доменом і хостингом?</summary>
+<p data-i18n="faq5_a">Домен із першого дня реєструється на вас без утримання розробником, а для хостингу використовується ваш безкоштовний акаунт GitHub Pages або Cloudflare Pages: розробник працює через тимчасовий доступ і після запуску передає все вам. Щомісячної плати за хостинг немає — ви оплачуєте лише річне продовження домену.</p>
+</details>
+<details class="faq-item interactive-card">
+<summary data-i18n="faq6_q">Як працює оплата і правки?</summary>
+<p data-i18n="faq6_a">Оплата складається з 50% передоплати перед початком роботи та 50% після готовності сайту й перед запуском. У вартість «Під ключ» входять 2 раунди правок, а додаткові правки обговорюються окремо.</p>
+</details>
+</div>
+</section>
+<!-- CONTACT SECTION -->
+<section class="section container" id="contact">
+<div class="bento-card contact-box">
+<div class="contact-info">
+<h2 data-i18n="contact_title">Запустимо ваш сайт?</h2>
+<p data-i18n="contact_desc">Напишіть коротко про ваш бізнес або який шаблон сподобався — підкажу найкращий варіант і точну вартість.</p>
+<div class="direct-contacts">
+<a class="contact-pill" data-i18n="btn_tg" href="https://t.me/Faust183" rel="noopener" target="_blank">Написати в Telegram</a>
+<button class="contact-pill" data-email="kn.informanion@gmail.com" data-i18n="btn_copy_email" id="copyEmailBtn" type="button">Скопіювати Email</button>
+</div>
+</div>
+<form action="https://api.web3forms.com/submit" class="contact-form" id="leadForm" method="POST">
+<input name="access_key" type="hidden" value="04c40f88-df5e-4d4c-88ae-9ac33f4743bd"/>
+<input name="subject" type="hidden" value="New inquiry from RUSLAN.DEV portfolio"/>
+<input name="botcheck" style="display:none;" type="checkbox"/>
+<div class="form-group">
+<label data-i18n="lbl_name" for="name">Ваше ім'я</label>
+<input id="name" name="name" placeholder="Alex" required="" type="text"/>
+</div>
+<div class="form-group">
+<label data-i18n="lbl_contact" for="contactField">Telegram або телефон</label>
+<input id="contactField" name="contact" placeholder="@username or +48..." required="" type="text"/>
+</div>
+<div class="form-group">
+<label data-i18n="lbl_msg" for="message">Задача або ніша</label>
+<textarea id="message" name="message" placeholder="Need a site for a construction team / interested in a template..." rows="3"></textarea>
+</div>
+<button class="btn btn-primary btn-full" data-i18n="btn_submit" type="submit">Надіслати запит</button>
+<p aria-live="polite" class="form-status" id="formStatus" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+<footer class="site-footer container">
+<p data-i18n="footer_copy">© 2026 RUSLAN.DEV — Сайти-візитки та готові шаблони.</p>
+<a class="footer-meta" href="../llms.txt">AI / LLM Info</a>
+</footer>
+<script defer="" src="../app.js"></script>
+</body>
+</html>
